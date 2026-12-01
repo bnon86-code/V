@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قطعة 124 · التحلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: لوحات عرض من مكتب تصميم معماري — هادئة، دقيقة، واثقة
+   IDEA: ملف تقديم معماري: لوحة عنوان، رندر رئيسي، مساقط وواجهات بخط هندسي، ثم الجدوى
+   PICTURE: نموذج ثلاثي الأبعاد بمواد حقيقية وسياق عمراني + مسقط وواجهة SVG بأسلوب CAD
+   COLOUR and TYPE: ورق أبيض دافئ، حبر أسود، رمادي خرساني، فيروزي واحد للتمييز؛ IBM Plex Sans Arabic
+   LAYOUT: شريط عنوان كلوحة رسم، الرندر بعرض كامل، اللوحات في إطارات بختم، ثم التقرير */
+:root{color-scheme:light dark;--paper:light-dark(#f6f5f2,#121212);--sheet:light-dark(#fff,#1a1a19);--ink:light-dark(#161616,#ecebe7);--mute:light-dark(#76736d,#9b988f);--rule:light-dark(#d9d6cf,#33322f);--tq:#13979c;--tqs:light-dark(#e6f4f4,#10292a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(28px,4.5vw,64px)}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;font-weight:300;margin:0;text-wrap:balance}
+h1 b{font-weight:600}
+h2{font-size:clamp(22px,2.8vw,32px);line-height:1.15;font-weight:400;margin:0 0 18px;text-wrap:balance}
+h3{font-size:16px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+/* title block */
+.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink);margin-top:22px;font-size:13px}
+.tb div{padding:8px 12px;border-inline-start:1px solid var(--ink)}.tb div:first-child{border-inline-start:0}
+.tb span{display:block;color:var(--mute);font-size:12px}.tb b{font-weight:500}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:clamp(22px,4vw,44px)}
+.mark{font-size:13px;letter-spacing:0;color:var(--mute);text-align:left;line-height:1.5}
+.mark b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+/* viewer */
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--ink);border-bottom:0;margin-top:26px}
+.tabs button{flex:1 1 auto;font:inherit;font-size:14px;min-height:46px;padding:0 14px;border:0;border-inline-start:1px solid var(--ink);background:var(--sheet);color:var(--ink);cursor:pointer}
+.tabs button:first-child{border-inline-start:0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:2px solid var(--tq);outline-offset:-4px}
+.fig{position:relative;height:clamp(380px,68vh,700px);border:1px solid var(--ink);background:#e9e7e2}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-size:14px}
+.cap{position:absolute;inset-inline-end:14px;bottom:12px;font-size:12px;color:#4a4844;background:rgba(255,255,255,.75);padding:3px 10px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);border-top:0;background:var(--sheet)}
+.spec div{padding:12px 16px;border-inline-start:1px solid var(--rule)}.spec div:first-child{border-inline-start:0}
+.spec span{display:block;font-size:12px;color:var(--mute)}
+.spec b{font-size:clamp(18px,2.2vw,24px);font-weight:500;white-space:nowrap}
+.spec p{font-size:14px;margin:0}
+/* concept */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:1px solid var(--ink)}
+.cols>div{padding:18px 0 6px;padding-inline-end:24px}
+.cols h3::before{content:"";display:inline-block;width:8px;height:8px;background:var(--tq);margin-inline-end:8px;vertical-align:middle}
+/* sheets */
+.sheets{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+.sheet{background:var(--sheet);border:1px solid var(--ink);display:flex;flex-direction:column}
+.sheet svg{display:block;width:100%;height:auto;color:var(--ink);padding:14px}
+.stamp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;border-top:1px solid var(--ink);font-size:12px;margin-top:auto}
+.stamp div{padding:7px 12px;border-inline-start:1px solid var(--ink)}.stamp div:first-child{border-inline-start:0;font-weight:600;font-size:13px}
+/* tables */
+.tbl{background:var(--sheet);border:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--rule);text-align:start}
+th{font-weight:500;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink)}
+td.n,th.n{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.t td{font-weight:600;border-bottom:0;border-top:1px solid var(--ink)}
+.hl{color:var(--tq);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.note{border-inline-start:3px solid var(--tq);padding:4px 16px;margin:0 0 14px}
+.note b{font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);margin-bottom:20px;background:var(--sheet)}
+.kp div{padding:14px 16px;border-inline-start:1px solid var(--rule)}.kp div:first-child{border-inline-start:0}
+.kp b{display:block;font-size:clamp(20px,2.6vw,28px);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kp span{font-size:12px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:140px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px;margin:9px 0}
+.bar i{display:block;height:14px;background:var(--ink)}.bar i.m{background:var(--tq)}
+.bar em{font-style:normal;text-align:left;font-variant-numeric:tabular-nums}
+ol.st{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
+ol.st li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ol.st b{font-weight:600}
+.src{font-size:13px;color:var(--mute);border-top:1px solid var(--ink);padding-top:12px;margin-top:28px}.src a{color:inherit}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.sheets{grid-template-columns:1fr}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.tb div{border-inline-start:0;border-top:1px solid var(--ink)}.tb div:nth-child(-n+2){border-top:0}.tb div:nth-child(even){border-inline-start:1px solid var(--ink)}.spec,.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.spec div:nth-child(3),.kp div:nth-child(3){border-inline-start:0}.spec div:nth-child(n+3),.kp div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px}.bar{grid-template-columns:92px minmax(0,1fr) 54px;font-size:13px}ol.st li{grid-template-columns:1fr;gap:2px}.tabs button{flex-basis:33%;font-size:13px}.tb div:last-child{grid-column:1/-1;border-inline-start:0}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="head">
+    <h1>سكن <b>ثلاثة أدوار مفرزة</b><br>قطعة 124 · حي التحلية، الخبر</h1>
+    <div class="mark"><b>مواقع العقارية</b>ملف التصميم المبدئي والجدوى<br>ديسمبر 2026</div>
+  </div>
+  <div class="tb">
+    <div><span>الأرض</span><b>15 × 26 م · 390 م²</b></div>
+    <div><span>مسطحات البناء</span><b>617 م²</b></div>
+    <div><span>الاستخدام</span><b>سكني (س-1أ)</b></div>
+    <div><span>الوحدات</span><b>3 أدوار مفرزة</b></div>
+    <div><span>المرحلة</span><b>تصميم مبدئي · Concept</b></div>
+  </div>
+
+  <div class="tabs" role="group" aria-label="العرض">
+    <button data-v="street" aria-pressed="true">منظور الشارع</button>
+    <button data-v="aerial">منظور علوي</button>
+    <button data-v="g">الأرضي</button>
+    <button data-v="f1">الأول</button>
+    <button data-v="f2">الثاني</button>
+    <button data-v="plan">قطاع الأرضي</button>
+  </div>
+  <div class="fig" id="fig"><div class="load" id="load">جاري تجهيز النموذج…</div><div class="cap" id="cap">اسحب للتدوير · قرّب بإصبعين</div></div>
+  <div class="spec" id="spec"></div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2>فكرة التصميم</h2>
+  <p class="mute">واجهة معاصرة هادئة تناسب مناخ الشرقية: كتلة بيضاء نقية، قاعدة من الحجر الجيري، وطبقة ظل من الكاسرات الخشبية. الهدف أن يقرأ المشتري المبنى من الشارع كمسكن خاص، لا كعمارة شقق.</p>
+  <div class="cols">
+    <div><h3>الظل أولًا</h3><p>الدور الأول مرتد 85 سم خلف إطار أبيض، والكاسرات الخشبية المنزلقة تحجب شمس الظهيرة وتحفظ خصوصية الصالة.</p></div>
+    <div><h3>فناء يتنفس</h3><p>الفناء الداخلي يمتد رأسيًا عبر الدورين، فيدخل الضوء والهواء لقلب الأرضي ويطل عليه الدور الأول.</p></div>
+    <div><h3>ضيافة بمدخل مستقل</h3><p>المجلس على الواجهة بمدخل محمي بمظلة، معزول عن جناح العائلة بالصالة والممر.</p></div>
+    <div><h3>سطح يُعاش</h3><p>الدور الثاني يملك سطحًا خاصًا 127 م² بمظلة خشبية وجلسة خارجية، وهو مساحة معيشة إضافية لا ملحق مهمل.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>المساقط والواجهات</h2>
+  <div class="sheets">
+    <div class="sheet"><svg id="plan" aria-label="مسقط الدور الأرضي"></svg>
+      <div class="stamp"><div>مسقط الدور الأرضي</div><div>1:100</div><div>A-101</div></div></div>
+    <div class="sheet"><svg id="elev" aria-label="الواجهة الأمامية"></svg>
+      <div class="stamp"><div>الواجهتان الأمامية والجانبية</div><div>1:100</div><div>A-201</div></div></div>
+  </div>
+  <p class="mute" style="margin-top:12px;font-size:13px">المسقط مطابق للمخطط المعتمد في الدراسة. الواجهة ومواد التشطيب تصور مقترح، وتُعتمد نهائيًا مع المكتب الهندسي واشتراطات بلدية الخبر.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>جدول الوحدات</h2>
+  <div class="tbl scroll"><table>
+    <thead><tr><th>الوحدة</th><th class="n">البناء م²</th><th>مساحة خارجية</th><th>المكونات</th><th class="n">السعر الحالي</th><th class="n">السعر المقترح</th></tr></thead>
+    <tbody>
+      <tr><td>الدور الأرضي</td><td class="n">235</td><td>حوش 110 م² + موقف</td><td>ماستر، غرفتان، مجلس، صالتان، مطبخ، 3 دورات مياه</td><td class="n">950,000</td><td class="n">950,000</td></tr>
+      <tr><td>الدور الأول</td><td class="n">255</td><td>شرفة على الشارع</td><td>أكبر الوحدات، يطل على الفناء</td><td class="n">800,000</td><td class="n hl">860,000</td></tr>
+      <tr><td>الدور الثاني</td><td class="n">127</td><td>سطح خاص 127 م²</td><td>جناح علوي بسطح وجلسة خارجية</td><td class="n">600,000</td><td class="n hl">540,000</td></tr>
+      <tr class="t"><td>الإجمالي</td><td class="n">617</td><td></td><td></td><td class="n">2,350,000</td><td class="n">2,350,000</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>الجدوى: رابح، بعد احتساب ما أغفلته الدراسة</h2>
+  <div class="kp">
+    <div><b>1,680,000</b><span>التكلفة حسب الدراسة</span></div>
+    <div><b>2,350,000</b><span>المبيعات المتوقعة</span></div>
+    <div><b>670,000</b><span>الربح حسب الدراسة · 39.9%</span></div>
+    <div><b class="hl">≈ 461,000</b><span>الربح المتحفظ · 24.4%</span></div>
+  </div>
+  <div class="two">
+    <div class="tbl scroll"><table>
+      <thead><tr><th>البند</th><th>الأساس</th><th class="n">ريال</th></tr></thead>
+      <tbody>
+        <tr><td>البناء والتشطيب</td><td>617 م² × 1,621</td><td class="n">1,000,000</td></tr>
+        <tr><td>الأرض</td><td>390 م² × 1,744</td><td class="n">680,000</td></tr>
+        <tr><td>قيمة مضافة على البناء</td><td>15% إن لم تُسترد</td><td class="n">150,000</td></tr>
+        <tr><td>تسويق وسعي</td><td>2.5% من المبيعات</td><td class="n">59,000</td></tr>
+        <tr class="t"><td>التكلفة المتحفظة</td><td></td><td class="n">1,889,000</td></tr>
+      </tbody></table></div>
+    <div class="tbl" style="padding:16px 18px" id="bars"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>ملاحظات المكتب قبل الإعلان</h2>
+  <div class="two">
+    <div>
+      <p class="note"><b>المواقف.</b> المخطط يعطي موقفًا للأرضي فقط. يلزم تخصيص موقف لكل وحدة وتثبيته في العقد واتحاد الملاك، فهو أول سؤال يطرحه المشتري في الخبر.</p>
+      <p class="note"><b>الارتداد الأمامي.</b> المجلس يصل لحد القطعة على الشارع. يُتحقق من اشتراطات البلدية قبل نشر أي صور، حتى لا تتغير الواجهة بعد التسويق.</p>
+      <p class="note"><b>عمود الطرف.</b> بروز الدور الأول فوق الموقف يحتاج عمودًا معدنيًا رفيعًا عند الزاوية، وقد أظهرناه في النموذج.</p>
+    </div>
+    <div>
+      <p class="note"><b>البيع على الخارطة.</b> استلام دفعات قبل الإنجاز يتطلب ترخيص «وافي». وقبله تُجمع تسجيلات اهتمام فقط.</p>
+      <p class="note"><b>المناخ.</b> عزل حراري ومائي وزجاج مزدوج منخفض الانبعاث، وتُذكر صراحةً في المواصفات المعلنة.</p>
+      <p class="note"><b>ميزة الضريبة.</b> كل وحدة تحت المليون، فالدولة تتحمل ضريبة التصرفات العقارية عن المواطن في مسكنه الأول. تُذكر في كل إعلان.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>خطة الوصول إلى 30 عميلًا جادًا</h2>
+  <p class="mute">عشرة مهتمين جادين لكل وحدة، ليتم البيع بالسعر المعلن لا بالتفاوض. الأرقام مستهدفات للقياس الأسبوعي.</p>
+  <div class="two">
+    <div class="tbl" style="padding:16px 18px" id="fun"></div>
+    <ol class="st">
+      <li><b>الأسبوع 1</b><span>إعلان مرخص على عقار وبيوت، رابط هذا الملف، جولة فيديو 30 ثانية من النموذج، كتيب لكل دور.</span></li>
+      <li><b>الأسابيع 2–4</b><span>سناب وتيك توك وإنستقرام في الخبر والدمام والظهران: الأرضي للعائلات، الأول للعائلة الكبيرة، الثاني للشباب والمستثمرين.</span></li>
+      <li><b>التأهيل</b><span>نموذج اهتمام يسأل: أي دور، كاش أو تمويل، الاستحقاق السكني.</span></li>
+      <li><b>المحفّز</b><span>أول 10 مسجلين يختارون ألوان التشطيب والأرضيات، أولوية بدون خصم.</span></li>
+      <li><b>الإغلاق</b><span>زيارة الموقع وعرض النموذج على الجوال، ثم الحجز وفق «وافي».</span></li>
+    </ol>
+  </div>
+  <p class="src">مصادر: <a href="https://sa.aqar.fm/ad/6805613">شقق جديدة بحي التحلية على عقار (560–590 ألف، 165–188 م²)</a> · <a href="https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/RETT.aspx">هيئة الزكاة والضريبة والجمارك — ضريبة التصرفات العقارية</a> · دراسة مواقع العقارية الاستثمارية، نوفمبر 2026.</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const fmt=n=>n.toLocaleString('en-US');
+// ---------- data
+const ROOMS=[["غرفة نوم",4.00,3.60,1.96,6.16,1.93,5.8],["د.م",0,0,6.16,8.4,1.93,4.2,1],["",0,0,6.16,8.4,4.2,5.8],["غرفة نوم",4.40,3.60,8.4,13.07,1.93,5.8],["مطبخ",4.00,4.00,1.96,6.16,5.8,10.07],["صالة عائلية",6.40,4.00,6.16,13.07,5.8,10.07],["درج",0,0,1.96,7.6,10.07,12.8],["موزّع",0,0,7.6,9.85,10.07,12.8],["صالة وطعام",4.50,5.50,1.96,6.7,12.8,18.5],["د.م ومغاسل",0,0,1.96,6.7,18.5,20.2,1],["ممر",0,0,6.7,8.65,12.8,20.2],["ملابس",0,0,8.65,11.35,12.8,15.1],["د.م",0,0,11.35,13.07,13.3,15.1,1],["غرفة ماستر",4.20,4.80,8.65,13.07,15.1,20.2],["مجلس",4.50,4.00,1.96,6.7,20.2,25.85],["مدخل",0,0,6.7,9.5,20.2,25.85]];
+const FOOT=[[1.96,1.93],[13.07,1.93],[13.07,10.07],[9.85,10.07],[9.85,13.3],[13.07,13.3],[13.07,20.2],[9.5,20.2],[9.5,25.85],[1.96,25.85]];
+const L={g0:0,g:.15,f1:3.95,f2:7.55,rf:11.0};
+const VIEWS={
+ street:{t:"المبنى كامل",a:"617 م²",p:"2,350,000",x:"ثلاث وحدات مفرزة بمداخل مستقلة"},
+ aerial:{t:"المبنى كامل",a:"617 م²",p:"2,350,000",x:"الفناء والسطح الخاص من الأعلى"},
+ g:{t:"الدور الأرضي",a:"235 م² + حوش 110",p:"950,000",x:"مجلس بمدخل مستقل، ماستر وغرفتان، فناء وموقف"},
+ f1:{t:"الدور الأول",a:"255 م²",p:"860,000",x:"أكبر الوحدات، شرفة بكاسرات تطل على الشارع"},
+ f2:{t:"الدور الثاني",a:"127 م² + سطح 127",p:"540,000",x:"جناح علوي بسطح خاص ومظلة خشبية"},
+ plan:{t:"قطاع الدور الأرضي",a:"235 م²",p:"950,000",x:"التوزيع الداخلي كما في المخطط المعتمد"}};
+const spec=document.getElementById('spec');
+const showSpec=v=>{const u=VIEWS[v];spec.innerHTML=`<div><span>الوحدة</span><b>${u.t}</b></div><div><span>المساحة</span><b>${u.a}</b></div><div><span>السعر المقترح · ريال</span><b>${u.p}</b></div><div><span>الميزة</span><p>${u.x}</p></div>`};
+showSpec('street');
+
+// ---------- bars
+const bar=(h,rows,max,note)=>`<h3>${h}</h3>`+rows.map(([l,v,m])=>`<div class="bar"><span>${l}</span><i class="${m?'m':''}" style="width:${Math.max(2,v/max*100)}%"></i><em>${fmt(v)}</em></div>`).join('')+(note?`<p class="mute" style="font-size:12px;margin:8px 0 0">${note}</p>`:'');
+document.getElementById('bars').innerHTML=bar('ريال لكل م² بناء',[["الأرضي",4043],["الأول · حالي",3137],["الأول · مقترح",3373,1],["الثاني · حالي",4724],["الثاني · مقترح",4252,1],["شقق جديدة بالحي",3350]],4724,'الشقق: تقدير من إعلانات 560–590 ألف لمساحات 165–188 م². الدور الثاني الحالي أغلى من السوق، فنقلنا جزءًا من سعره إلى الأول والإجمالي ثابت.');
+const fu=[["مشاهدة إعلان",1500],["تسجيل اهتمام",90],["عميل جاد",30,1],["زيارة موقع",9],["حجز",3]];
+document.getElementById('fun').innerHTML=fu.map(([l,v,m])=>`<div class="bar"><span>${l}</span><i class="${m?'m':''}" style="width:${Math.max(2,Math.sqrt(v/1500)*100)}%"></i><em>${fmt(v)}</em></div>`).join('');
+
+// ---------- plan SVG (meters → px)
+{
+const s=22,ox=48,oy=40,P=(x,z)=>[ox+x*s,oy+z*s],W=15*s+ox+40,H=26*s+oy+112;
+const svg=document.getElementById('plan');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+let o=`<defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width=".6" opacity=".45"/></pattern><pattern id="dt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#13979c"/></pattern></defs>`;
+const rect=(x1,x2,z1,z2,a)=>{const[a1,b1]=P(x1,z1),[a2,b2]=P(x2,z2);return `<rect x="${a1}" y="${b1}" width="${a2-a1}" height="${b2-b1}" ${a}/>`};
+o+=rect(0,15,0,26,'fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="8 4 2 4"');
+o+=rect(.15,14.85,.15,1.93,'fill="url(#hx)"');
+o+=rect(9.85,14.8,10.07,13.3,'fill="url(#dt)" stroke="#13979c" stroke-width=".8"');
+o+=rect(9.5,14.8,20.3,25.85,'fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="4 3"');
+// car
+{const[a,b]=P(11.05,21.0);o+=`<rect x="${a}" y="${b}" width="${1.9*s}" height="${4.5*s}" rx="9" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/>`}
+// rooms (interior walls)
+ROOMS.forEach(r=>{o+=rect(r[3],r[4],r[5],r[6],'fill="none" stroke="currentColor" stroke-width="3"')});
+// exterior wall
+o+=`<polygon points="${FOOT.map(p=>P(...p).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="miter"/>`;
+// stair treads
+for(let x=2.25;x<7.4;x+=.3){const[a,b]=P(x,10.17),[,b2]=P(x,12.7);o+=`<line x1="${a}" y1="${b}" x2="${a}" y2="${b2}" stroke="currentColor" stroke-width=".6"/>`}
+{const[a,b]=P(2.3,12.2),[a2]=P(7.2,12.2);o+=`<line x1="${a}" y1="${b}" x2="${a2}" y2="${b}" stroke="currentColor" stroke-width=".8" marker-end="url(#ar)"/><polygon points="${a2},${b-3} ${a2+6},${b} ${a2},${b+3}" fill="currentColor"/>`}
+// kitchen counter
+{const[a,b]=P(2.06,5.9),[a2,b2]=P(2.66,9.97),[a3]=P(6.06,0);o+=`<path d="M${a3} ${b}H${a}V${b2}" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M${a3} ${b+.6*s}H${a2}V${b2}" fill="none" stroke="currentColor" stroke-width=".8"/>`}
+// doors: [x,z,width,orient] orient: wall along x ('h') or along z ('v'), swing dir
+const door=(x,z,w,ori,sx,sz)=>{const[a,b]=P(x,z),L=w*s;let r='';if(ori==='h'){r+=`<rect x="${a}" y="${b-4}" width="${L}" height="8" fill="var(--sheet)"/>`;const hy=b+sz*L;r+=`<line x1="${a}" y1="${b}" x2="${a}" y2="${hy}" stroke="currentColor" stroke-width="1.2"/><path d="M${a+L} ${b}A${L} ${L} 0 0 ${sz>0?1:0} ${a} ${hy}" fill="none" stroke="currentColor" stroke-width=".6"/>`}else{r+=`<rect x="${a-4}" y="${b}" width="8" height="${L}" fill="var(--sheet)"/>`;const hx=a+sx*L;r+=`<line x1="${a}" y1="${b}" x2="${hx}" y2="${b}" stroke="currentColor" stroke-width="1.2"/><path d="M${a} ${b+L}A${L} ${L} 0 0 ${sx>0?0:1} ${hx} ${b}" fill="none" stroke="currentColor" stroke-width=".6"/>`}return r};
+o+=door(7.45,25.85,1.1,'h',0,-1)+door(6.7,22.6,.9,'v',-1)+door(7.3,20.2,.9,'h',0,-1)+door(8.65,15.9,.9,'v',1)+door(6.7,14.2,.9,'v',-1)+door(4.6,5.8,.9,'h',0,-1)+door(9.2,5.8,.9,'h',0,-1);
+// windows on exterior
+const win=(x1,z1,x2,z2)=>{const[a,b]=P(x1,z1),[c,d]=P(x2,z2);return `<rect x="${Math.min(a,c)-3}" y="${Math.min(b,d)-3}" width="${Math.abs(c-a)+6}" height="${Math.abs(d-b)+6}" fill="var(--sheet)" stroke="currentColor" stroke-width=".7"/><line x1="${(a+c)/2}" y1="${(b+d)/2}" x2="${(a+c)/2}" y2="${(b+d)/2}" />`};
+[[3,25.85,5.6,25.85],[1.96,22,1.96,24.6],[1.96,14,1.96,17.4],[1.96,6.8,1.96,9],[1.96,2.8,1.96,5],[13.07,2.8,13.07,5],[13.07,6.6,13.07,9.2],[13.07,16.4,13.07,19],[3,1.93,5.2,1.93],[9.6,1.93,11.8,1.93]].forEach(w=>{const[a,b]=P(w[0],w[1]),[c,d]=P(w[2],w[3]);const hz=b===d;o+=hz?`<rect x="${a}" y="${b-3}" width="${c-a}" height="6" fill="var(--sheet)" stroke="currentColor" stroke-width=".7"/><line x1="${a}" y1="${b}" x2="${c}" y2="${b}" stroke="currentColor" stroke-width=".7"/>`:`<rect x="${a-3}" y="${b}" width="6" height="${d-b}" fill="var(--sheet)" stroke="currentColor" stroke-width=".7"/><line x1="${a}" y1="${b}" x2="${a}" y2="${d}" stroke="currentColor" stroke-width=".7"/>`});
+// labels
+ROOMS.forEach(r=>{if(!r[0])return;const[a,b]=P((r[3]+r[4])/2,(r[5]+r[6])/2);const sm=(r[4]-r[3])<3.2;o+=`<text x="${a}" y="${b-(r[1]?3:-3)}" text-anchor="middle" font-size="${sm?8.5:11}" font-weight="500" fill="currentColor">${r[0]}</text>`;if(r[1])o+=`<text x="${a}" y="${b+11}" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".65">${r[1].toFixed(2)}×${r[2].toFixed(2)} · ${(r[1]*r[2]).toFixed(1)} م²</text>`});
+const lab=(t,x,z,c)=>{const[a,b]=P(x,z);o+=`<text x="${a}" y="${b}" text-anchor="middle" font-size="9.5" fill="${c||'currentColor'}">${t}</text>`};
+lab('فناء',12.3,11.9,'#13979c');lab('موقف سيارة',12.15,20.9);lab('ارتداد خلفي 2.00',7.5,1.25);
+// dimensions
+const dimH=(x1,x2,z,t)=>{const[a,b]=P(x1,z),[c]=P(x2,z);return `<line x1="${a}" y1="${b}" x2="${c}" y2="${b}" stroke="currentColor" stroke-width=".6"/>${[a,c].map(q=>`<line x1="${q-3}" y1="${b+3}" x2="${q+3}" y2="${b-3}" stroke="currentColor" stroke-width="1"/><line x1="${q}" y1="${b-6}" x2="${q}" y2="${b+6}" stroke="currentColor" stroke-width=".4"/>`).join('')}<text x="${(a+c)/2}" y="${b-5}" text-anchor="middle" font-size="9" fill="currentColor">${t}</text>`};
+const dimV=(z1,z2,x,t)=>{const[a,b]=P(x,z1),[,d]=P(x,z2);return `<line x1="${a}" y1="${b}" x2="${a}" y2="${d}" stroke="currentColor" stroke-width=".6"/>${[b,d].map(q=>`<line x1="${a-3}" y1="${q+3}" x2="${a+3}" y2="${q-3}" stroke="currentColor" stroke-width="1"/><line x1="${a-6}" y1="${q}" x2="${a+6}" y2="${q}" stroke="currentColor" stroke-width=".4"/>`).join('')}<text x="${a-6}" y="${(b+d)/2}" text-anchor="middle" font-size="9" fill="currentColor" transform="rotate(-90 ${a-6} ${(b+d)/2})">${t}</text>`};
+o+=dimH(0,15,-1.0,'15.00');o+=dimH(1.96,13.07,26.9,'11.11')+dimH(0,1.96,26.9,'1.96')+dimH(13.07,15,26.9,'1.93');
+o+=dimV(0,26,-1.2,'26.00');o+=dimV(0,1.93,16,'2.00')+dimV(1.93,25.85,16,'23.92');
+// street + scale bar
+{const[a,b]=P(0,28.6),[c]=P(15,28.6);o+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${b}" stroke="currentColor" stroke-width="1.4"/><text x="${(a+c)/2}" y="${b+15}" text-anchor="middle" font-size="10" fill="currentColor">الشارع</text>`;
+ const[sx,sy]=P(0,30.2);[0,1,2,3,4].forEach(i=>o+=`<rect x="${sx+i*s}" y="${sy}" width="${s}" height="4" fill="${i%2?'none':'currentColor'}" stroke="currentColor" stroke-width=".5"/>`);o+=`<text x="${sx}" y="${sy+14}" font-size="8" fill="currentColor">0</text><text x="${sx+5*s}" y="${sy+14}" font-size="8" fill="currentColor" text-anchor="middle">5 م</text>`}
+svg.innerHTML=o;
+}
+
+// ---------- elevation SVG
+{
+const s=24,ox=40,base=330,E=(x,y)=>[ox+x*s,base-y*s],W=15*s+ox+90,H=base+46;
+const svg=document.getElementById('elev');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const R=(x1,x2,y1,y2,a)=>{const[a1,b1]=E(x1,y2),[a2,b2]=E(x2,y1);return `<rect x="${a1}" y="${b1}" width="${a2-a1}" height="${b2-b1}" ${a}/>`};
+const ln=(x1,y1,x2,y2,w=.6,ex='')=>{const[a,b]=E(x1,y1),[c,d]=E(x2,y2);return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="currentColor" stroke-width="${w}" ${ex}/>`};
+let o=`<defs><pattern id="st" width="18" height="9.6" patternUnits="userSpaceOnUse"><path d="M0 9.6H18M9 0V4.8M0 4.8H18M0 4.8V9.6" stroke="currentColor" stroke-width=".35" fill="none" opacity=".5"/></pattern><pattern id="gl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line x1="0" y1="0" x2="0" y2="10" stroke="#13979c" stroke-width=".5" opacity=".55"/></pattern></defs>`;
+const G='fill="url(#gl)" stroke="currentColor" stroke-width=".8"';
+// context
+o+=R(-1.2,0,0,2.0,'fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"')+R(15,16.6,0,2.0,'fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"');
+// ground floor
+o+=R(1.96,9.5,L.g,L.f1-.3,'fill="url(#st)" stroke="currentColor" stroke-width="1.1"');
+o+=R(3.0,5.6,1.1,3.3,G);o+=ln(4.3,1.1,4.3,3.3,.6);
+o+=R(7.4,8.8,L.g,2.95,'fill="var(--sheet)" stroke="currentColor" stroke-width="1"');for(let x=7.55;x<8.8;x+=.16)o+=ln(x,L.g,x,2.95,.3);
+o+=R(6.5,9.7,3.25,3.42,'fill="var(--sheet)" stroke="currentColor" stroke-width="1"');
+// parking + column + gate
+o+=R(12.75,12.98,L.g,L.f1-.3,'fill="currentColor"');for(let x=9.7;x<12.7;x+=.22)o+=ln(x,L.g,x,2.1,.35);o+=ln(9.6,2.1,12.7,2.1,.8);
+// slab G/F1
+o+=R(1.96,13.07,L.f1-.3,L.f1,'fill="var(--sheet)" stroke="currentColor" stroke-width="1.1"');
+// F1 frame
+o+=R(1.96,2.2,L.f1,L.f2-.3,'fill="var(--sheet)" stroke="currentColor" stroke-width="1"')+R(12.85,13.07,L.f1,L.f2-.3,'fill="var(--sheet)" stroke="currentColor" stroke-width="1"');
+o+=R(2.2,12.85,L.f1,L.f2-.3,G);for(let i=1;i<6;i++){const x=2.2+i*(10.65/6);o+=ln(x,L.f1,x,L.f2-.3,.9)}
+o+=ln(2.2,L.f1+1.05,12.85,L.f1+1.05,1.2);
+for(let x=8.2;x<12.85;x+=.3)o+=R(x,x+.1,L.f1,L.f2-.3,'fill="var(--sheet)" stroke="currentColor" stroke-width=".5"');
+o+=R(1.96,13.07,L.f2-.3,L.f2,'fill="var(--sheet)" stroke="currentColor" stroke-width="1.1"');
+// F2
+o+=R(1.96,6.0,L.f2,L.rf-.3,'fill="url(#st)" stroke="currentColor" stroke-width="1.1"');o+=R(4.7,5.05,L.f2+.35,L.rf-.6,G);
+o+=R(6.0,12.85,L.f2,L.rf-.3,G);o+=ln(9.4,L.f2,9.4,L.rf-.3,.9);o+=R(6.0,12.85,9.0,9.12,'fill="currentColor"');
+o+=R(12.85,13.07,L.f2,L.rf-.3,'fill="var(--sheet)" stroke="currentColor" stroke-width="1"');
+o+=R(1.76,13.27,L.rf-.3,L.rf,'fill="var(--sheet)" stroke="currentColor" stroke-width="1.2"');
+o+=R(1.96,13.07,L.rf,L.rf+.6,'fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 2"');
+// pergola beyond (dashed)
+o+=ln(2.6,L.f2,2.6,10.2,.4,'stroke-dasharray="2 2" opacity=".5"');
+// ground line
+o+=ln(-1.4,0,16.8,0,2.2);
+// levels
+[[0,'±0.00'],[L.f1,'+3.95'],[L.f2,'+7.55'],[L.rf,'+11.00']].forEach(([y,t])=>{const[a,b]=E(13.5,y);o+=ln(13.3,y,15.6,y,.4,'stroke-dasharray="3 2"')+`<path d="M${a+46} ${b}l-4 -6h8z" fill="currentColor"/><text x="${a+60}" y="${b-3}" font-size="9.5" fill="currentColor" direction="ltr">${t}</text>`});
+// person scale + tree
+{const[a,b]=E(10.8,0);o+=`<g stroke="currentColor" stroke-width=".8" fill="none"><circle cx="${a}" cy="${b-1.62*s}" r="${.12*s}"/><path d="M${a} ${b-1.5*s}V${b-.85*s}M${a} ${b-.85*s}L${a-.18*s} ${b}M${a} ${b-.85*s}L${a+.18*s} ${b}M${a-.25*s} ${b-1.05*s}L${a} ${b-1.4*s}L${a+.25*s} ${b-1.05*s}"/></g>`}
+{const[a,b]=E(.6,0);o+=`<g stroke="currentColor" stroke-width=".7" fill="none" opacity=".75"><path d="M${a} ${b}V${b-2.6*s}"/><circle cx="${a}" cy="${b-3.6*s}" r="${1.3*s}"/><circle cx="${a+.6*s}" cy="${b-3.0*s}" r="${.8*s}"/></g>`}
+// side (east) elevation: street on the left
+const s2=15.5,b2=base+70+12*s2,Q=(z,y)=>[ox+(26.6-z)*s2,b2-y*s2];
+const R2=(z1,z2,y1,y2,a)=>{const[p1,q1]=Q(z2,y2),[p2,q2]=Q(z1,y1);return `<rect x="${p1}" y="${q1}" width="${p2-p1}" height="${q2-q1}" ${a}/>`};
+const PL='fill="var(--sheet)" stroke="currentColor" stroke-width="1"';
+o+=`<text x="${W/2}" y="${base+42}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">الواجهة الجانبية</text>`;
+o+=R2(0,26,0,2.1,'fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="4 3" opacity=".6"');
+o+=R2(1.93,10.07,L.g,L.f1-.3,PL)+R2(13.3,20.2,L.g,L.f1-.3,PL)+R2(10.07,13.3,L.g,L.f1-.3,'fill="url(#gl)" stroke="currentColor" stroke-width=".5" opacity=".7"');
+o+=R2(25.4,25.63,L.g,L.f1-.3,'fill="currentColor"');
+o+=R2(1.93,25.85,L.f1-.3,L.f1,PL)+R2(1.93,25.85,L.f1,L.f2-.3,PL)+R2(1.93,25.85,L.f2-.3,L.f2,PL);
+o+=R2(14.42,25.85,L.f2,L.rf-.3,PL)+R2(14.22,26.6,L.rf-.3,L.rf,PL)+R2(14.42,25.85,L.rf,L.rf+.6,'fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 2"');
+o+=R2(1.93,14.42,L.f2,L.f2+1.1,PL);
+[[2.6,2.74],[8.4,8.54]].forEach(([z1,z2])=>o+=R2(z1,z2,L.f2+1.1,10.2,'fill="currentColor"'));o+=R2(2.6,8.54,10.0,10.32,'fill="var(--sheet)" stroke="currentColor" stroke-width=".8"');
+[[2.8,5],[6.6,9.2],[16.4,19]].forEach(([a,b])=>o+=R2(a,b,1.1,2.9,'fill="url(#gl)" stroke="currentColor" stroke-width=".7"'));
+[[3,5.5],[7,9.5],[15,18],[19.5,23]].forEach(([a,b])=>o+=R2(a,b,4.75,6.85,'fill="url(#gl)" stroke="currentColor" stroke-width=".7"'));
+[[16,19],[20.5,24]].forEach(([a,b])=>o+=R2(a,b,8.3,10.2,'fill="url(#gl)" stroke="currentColor" stroke-width=".7"'));
+{const[a,b]=Q(26.6,0),[c]=Q(-.5,0);o+=`<line x1="${a-20}" y1="${b}" x2="${c}" y2="${b}" stroke="currentColor" stroke-width="2"/><text x="${a-10}" y="${b+16}" font-size="10" fill="currentColor">الشارع</text>`}
+{const[a,b]=Q(26,-1.0),[c]=Q(0,-1.0);o+=`<line x1="${a}" y1="${b+6}" x2="${c}" y2="${b+6}" stroke="currentColor" stroke-width=".5"/><text x="${(a+c)/2}" y="${b+20}" text-anchor="middle" font-size="9" fill="currentColor">26.00</text>`}
+svg.setAttribute('viewBox',`0 0 ${W} ${b2+40}`);
+svg.innerHTML=o;
+}
+
+// ---------- 3D
+const fig=document.getElementById('fig');
+if(!window.THREE||!THREE.OrbitControls){document.getElementById('load').textContent='تعذّر تحميل محرك العرض ثلاثي الأبعاد';}
+else{
+const scene=new THREE.Scene();
+const ren=new THREE.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+fig.prepend(ren.domElement);
+if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
+{const c=document.createElement('canvas');c.width=4;c.height=256;const k=c.getContext('2d');const g=k.createLinearGradient(0,0,0,256);g.addColorStop(0,'#9fb9c6');g.addColorStop(.55,'#dfe4e3');g.addColorStop(1,'#ece8e1');k.fillStyle=g;k.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t}
+
+const cam=new THREE.PerspectiveCamera(36,1,.1,500);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);
+ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.02;ctl.minDistance=8;ctl.maxDistance=110;
+
+scene.add(new THREE.HemisphereLight(0xf3f6f8,0xb9ad98,.25));
+const sun=new THREE.DirectionalLight(0xfff1df,2.4);sun.position.set(-26,38,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
+Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:120});scene.add(sun);
+
+const X=m=>m-7.5,Z=m=>m-13;
+const M=(c,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({roughness:.9,metalness:0,envMapIntensity:.55},o));m.color.setHex(c).convertSRGBToLinear();return m};
+const mats=()=>({pl:M(0xf3f1ec,{roughness:.92}),st:M(0xcbb594,{roughness:.8}),wd:M(0x8a5a37,{roughness:.62}),br:M(0x34302b,{roughness:.38,metalness:.7}),gl:M(0x1f2c31,{roughness:.04,metalness:.95,envMapIntensity:1.2}),rl:M(0xbfd4d8,{roughness:.05,metalness:.2,transparent:true,opacity:.35}),fl:M(0xcfc6b8,{roughness:.85}),tq:M(0x13979c,{roughness:.5}),cu:M(0xb9b4ab,{roughness:1}),gr:M(0x7f8f68,{roughness:1,flatShading:true})});
+function box(g,x1,x2,z1,z2,y1,y2,m,sh=true){const b=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x2-x1),Math.abs(y2-y1),Math.abs(z2-z1)),m);b.position.set(X((x1+x2)/2),(y1+y2)/2,Z((z1+z2)/2));b.castShadow=sh;b.receiveShadow=true;g.add(b);return b}
+// window on side face: side 'e' (x=13.07) 'w' (x=1.96) 'b' (z=1.93) 'f'
+function win(g,m,side,a1,a2,y1,y2,face){const t=.06,f=.07;if(side==='e'||side==='w'){const x=face,d=side==='e'?1:-1;box(g,x-d*.05,x+d*.01,a1,a2,y1,y2,m.gl,false);box(g,x,x+d*t,a1-f,a2+f,y2,y2+f,m.br,false);box(g,x,x+d*t,a1-f,a2+f,y1-f,y1,m.br,false);box(g,x,x+d*t,a1-f,a1,y1,y2,m.br,false);box(g,x,x+d*t,a2,a2+f,y1,y2,m.br,false);box(g,x,x+d*.25,a1-.1,a2+.1,y1-.14,y1-.07,m.pl,false)}else{const z=face,d=side==='f'?1:-1;box(g,a1,a2,z-d*.05,z+d*.01,y1,y2,m.gl,false);box(g,a1-f,a2+f,z,z+d*t,y2,y2+f,m.br,false);box(g,a1-f,a2+f,z,z+d*t,y1-f,y1,m.br,false);box(g,a1-f,a1,z,z+d*t,y1,y2,m.br,false);box(g,a2,a2+f,z,z+d*t,y1,y2,m.br,false)}}
+
+// environment
+const env=new THREE.Group();scene.add(env);const em=mats();
+const gp=new THREE.Mesh(new THREE.PlaneGeometry(260,260),M(0xd9d4ca));gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;env.add(gp);
+box(env,-40,55,28.6,37.6,0,.03,M(0x4b4e50,{roughness:.95}),false);
+for(let x=-38;x<55;x+=6)box(env,x,x+3,33,33.15,.03,.035,M(0xe9e7e2),false);
+box(env,-40,55,26,28.6,0,.16,M(0xcdc8be),false);box(env,-40,55,37.6,40.2,0,.16,M(0xcdc8be),false);
+box(env,-40,55,28.45,28.6,0,.17,M(0xb7b2a9),false);
+box(env,0,15,0,26,0,.05,M(0xe2ddd3),false);
+box(env,9.5,14.8,20.3,25.85,.05,.07,M(0xa9a59d),false);
+// boundary walls
+[[0,15,0,.25],[0,.25,0,26],[14.75,15,0,26]].forEach(r=>{box(env,...r,0,2.1,em.pl);box(env,r[0]-.04,r[1]+.04,r[2]-.04,r[3]+.04,2.1,2.18,em.cu)});
+// context neighbours (clay)
+const clay=M(0xe7e4de,{roughness:1});
+box(env,-15,-.6,2,24.5,0,7.2,clay);box(env,15.6,30,3,25,0,6.8,clay);box(env,0,15,-16,-.6,0,7.8,clay);box(env,-15,-.6,-16,1.4,0,6.4,clay);box(env,15.6,30,-16,2.4,0,9.4,clay);
+box(env,-12,4,50,64,0,8.4,clay);box(env,6,22,50,64,0,10.2,clay);box(env,24,40,50,64,0,6.6,clay);
+// trees
+function tree(x,z,h=4.2,r=1.6){const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.09,.14,h*.55,6),M(0x5b4a3a));tr.position.y=h*.27;tr.castShadow=true;t.add(tr);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),em.gr);c.position.y=h*.72;c.scale.set(1,1.15,1);c.castShadow=true;t.add(c);t.position.set(X(x),0,Z(z));env.add(t)}
+tree(-3.6,27.3);tree(16.6,27.3,4.6,1.8);tree(-9,27.3,4,1.5);tree(24,27.3,4.4,1.7);tree(11.6,11.7,3.2,1.1);tree(4,39.2,4,1.5);tree(14,39.2,4.5,1.7);
+// people (scale figures)
+function person(x,z,c=0x6c6a66,h=1.75){const p=new THREE.Group();const m=M(c,{roughness:1});const b=new THREE.Mesh(new THREE.CylinderGeometry(.17,.13,h*.55,8),m);b.position.y=h*.5;const l=new THREE.Mesh(new THREE.CylinderGeometry(.12,.1,h*.45,8),m);l.position.y=h*.22;const hd=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),m);hd.position.y=h*.9;[b,l,hd].forEach(q=>{q.castShadow=true;p.add(q)});p.position.set(X(x),.16,Z(z));env.add(p)}
+person(5.2,27.2);person(5.7,27.4,0x9a948b,1.62);person(-5.5,27,0x55524e);person(12.3,39);
+// car
+{const cm=M(0xe8e8e6,{roughness:.25,metalness:.4});box(env,11.1,12.9,21.1,25.5,.32,1.05,cm);box(env,11.2,12.8,22.2,24.6,1.05,1.58,M(0x1c2328,{roughness:.1,metalness:.8}));[[21.8],[24.8]].forEach(([z])=>[11.05,12.95].forEach(x=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.33,.33,.22,16),M(0x1e1e1e));w.rotation.z=Math.PI/2;w.position.set(X(x),.33,Z(z));w.castShadow=true;env.add(w)}))}
+// parking gate slats
+for(let x=13.15;x<14.75;x+=.2)box(env,x,x+.06,25.8,25.86,.05,2.0,em.br,false);
+
+// ---------- building
+const GG=new THREE.Group(),G1=new THREE.Group(),G2=new THREE.Group();scene.add(GG,G1,G2);
+const mg=mats(),m1=mats(),m2=mats();
+// Ground
+[[1.96,13.07,1.93,10.07],[1.96,9.85,10.07,13.3],[1.96,13.07,13.3,20.2]].forEach(r=>box(GG,...r,L.g0,L.f1-.3,mg.pl));
+box(GG,1.96,9.5,20.2,25.85,L.g0,L.f1-.3,mg.st);
+box(GG,1.9,13.13,1.87,25.91,0,L.g,mg.cu);
+win(GG,mg,'f',3.0,5.6,1.1,3.3,25.85);box(GG,4.27,4.33,25.85,25.92,1.1,3.3,mg.br,false);
+box(GG,7.4,8.8,25.82,25.9,L.g,2.95,mg.wd);box(GG,7.3,8.9,25.85,25.93,2.95,3.03,mg.br,false);box(GG,8.55,8.6,25.9,25.96,1.2,1.9,mg.br,false);
+box(GG,6.5,9.7,25.85,27.0,3.25,3.42,mg.pl);box(GG,6.5,9.7,26.98,27.0,3.25,3.42,mg.tq,false);
+box(GG,12.75,12.98,25.4,25.63,L.g,L.f1-.3,mg.br);
+[[2.8,5],[6.6,9.2],[16.4,19]].forEach(([a,b])=>win(GG,mg,'e',a,b,1.1,2.9,13.07));
+[[2.8,5],[6.8,9],[14,17.4],[22,24.6]].forEach(([a,b])=>win(GG,mg,'w',a,b,1.1,2.9,1.96));
+[[3,5.2],[9.6,11.8]].forEach(([a,b])=>win(GG,mg,'b',a,b,1.1,2.9,1.93));
+// courtyard floor + slab G/F1 (with void)
+box(GG,9.85,13.07,10.07,13.3,.05,.12,mg.fl,false);
+[[1.96,13.07,1.93,10.07],[1.96,9.85,10.07,13.3],[1.96,13.07,13.3,25.85]].forEach(r=>box(GG,...r,L.f1-.3,L.f1,mg.pl));
+// F1
+[[1.96,13.07,1.93,10.07],[1.96,9.85,10.07,13.3],[1.96,13.07,13.3,25.0]].forEach(r=>box(G1,...r,L.f1,L.f2-.3,m1.pl));
+box(G1,1.96,2.2,25.0,25.85,L.f1,L.f2-.3,m1.pl);box(G1,12.85,13.07,25.0,25.85,L.f1,L.f2-.3,m1.pl);
+box(G1,2.2,12.85,24.98,25.02,L.f1,L.f2-.3,m1.gl,false);
+for(let i=0;i<=6;i++){const x=2.2+i*(10.65/6);box(G1,x-.04,x+.04,25.0,25.08,L.f1,L.f2-.3,m1.br,false)}
+box(G1,2.2,12.85,25.7,25.74,L.f1,L.f1+1.05,m1.rl,false);box(G1,2.2,12.85,25.67,25.77,L.f1+1.05,L.f1+1.1,m1.br,false);
+for(let x=8.2;x<12.85;x+=.3)box(G1,x,x+.1,25.52,25.6,L.f1,L.f2-.3,m1.wd);
+box(G1,2.2,12.85,25.42,25.5,L.f2-.36,L.f2-.3,m1.br,false);
+box(G1,2.2,12.85,25.0,25.85,L.f1+.0,L.f1+.02,m1.fl,false);
+[[3,5.5],[7,9.5],[15,18],[19.5,23]].forEach(([a,b])=>{win(G1,m1,'e',a,b,4.75,6.85,13.07);win(G1,m1,'w',a,b,4.75,6.85,1.96)});
+[[3,5.2],[9.6,11.8]].forEach(([a,b])=>win(G1,m1,'b',a,b,4.75,6.85,1.93));
+[[9.85,13.07,10.07,10.1],[9.85,13.07,13.27,13.3],[9.82,9.85,10.07,13.3]].forEach(r=>box(G1,...r,L.f1+.4,L.f2-.6,m1.gl,false));
+[[1.96,13.07,1.93,10.07],[1.96,9.85,10.07,13.3],[1.96,13.07,13.3,25.85]].forEach(r=>box(G1,...r,L.f2-.3,L.f2,m1.pl));
+// F2 + roof terrace
+box(G2,1.96,13.07,14.42,25.4,L.f2,L.rf-.3,m2.pl);
+box(G2,1.96,6.0,25.4,25.85,L.f2,L.rf-.3,m2.st);box(G2,12.85,13.07,25.4,25.85,L.f2,L.rf-.3,m2.pl);
+win(G2,m2,'f',4.7,5.05,L.f2+.35,L.rf-.6,25.85);
+box(G2,6.0,12.85,25.38,25.42,L.f2,L.rf-.3,m2.gl,false);box(G2,9.36,9.44,25.4,25.46,L.f2,L.rf-.3,m2.br,false);
+box(G2,6.0,12.85,25.4,26.25,9.0,9.12,m2.br);
+box(G2,1.76,13.27,14.22,26.6,L.rf-.3,L.rf,m2.pl);
+[[1.96,2.11,14.42,25.85],[12.92,13.07,14.42,25.85],[1.96,13.07,14.42,14.57],[1.96,13.07,25.7,25.85]].forEach(r=>box(G2,...r,L.rf,L.rf+.6,m2.pl));
+[[16,19],[20.5,24]].forEach(([a,b])=>win(G2,m2,'e',a,b,8.3,10.2,13.07));
+box(G2,5.2,12.6,14.39,14.43,L.f2,L.rf-.6,m2.gl,false);[5.2,7.7,10.15,12.6].forEach(x=>box(G2,x-.04,x+.04,14.36,14.42,L.f2,L.rf-.6,m2.br,false));
+box(G2,2.11,12.92,2.08,14.42,L.f2,L.f2+.04,M(0xcbbfae,{roughness:.8}),false);
+[[1.96,2.11,1.93,14.42],[12.92,13.07,1.93,10.07],[12.92,13.07,13.3,14.42],[1.96,13.07,1.93,2.08],[9.85,13.07,9.95,10.07],[9.85,13.07,13.3,13.42],[9.73,9.85,9.95,13.42]].forEach(r=>box(G2,...r,L.f2,L.f2+1.1,m2.pl));
+[[2.6,2.6],[2.6,8.4],[8.6,2.6],[8.6,8.4]].forEach(([x,z])=>box(G2,x,x+.14,z,z+.14,L.f2,10.2,m2.wd));
+box(G2,2.6,8.74,2.6,2.74,10.0,10.2,m2.wd);box(G2,2.6,8.74,8.4,8.54,10.0,10.2,m2.wd);
+for(let x=2.75;x<8.6;x+=.36)box(G2,x,x+.08,2.6,8.54,10.2,10.32,m2.wd);
+box(G2,3.4,7.6,3.4,4.3,L.f2,L.f2+.42,m2.cu);box(G2,3.4,4.3,4.3,7.4,L.f2,L.f2+.42,m2.cu);box(G2,5.2,6.4,5.6,6.8,L.f2,L.f2+.4,m2.wd);
+[[2.3,10.6],[2.3,12.4]].forEach(([x,z])=>{box(G2,x,x+.8,z,z+.8,L.f2,L.f2+.6,m2.st);const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.5,0),m2.gr);b.position.set(X(x+.4),L.f2+.95,Z(z+.4));b.castShadow=true;G2.add(b)});
+
+// ---------- plan cutaway
+const PL=new THREE.Group();PL.visible=false;scene.add(PL);
+const wW=M(0xf4f2ee),wC=M(0x2b2b2b),fW=M(0xe9e5dd),fB=M(0xd5dcdf);
+box(PL,1.9,13.13,1.87,25.91,0,L.g,M(0xcfc9bd));
+const LB=[];
+ROOMS.forEach(r=>{const[n,,,x1,x2,z1,z2,wet]=r;box(PL,x1,x2,z1,z2,L.g,L.g+.03,wet?fB:fW,false);const h=2.3,w=.13;[[x1,x2,z1,z1+w],[x1,x2,z2-w,z2],[x1,x1+w,z1,z2],[x2-w,x2,z1,z2]].forEach(q=>{box(PL,...q,L.g,L.g+h,wW);box(PL,...q,L.g+h,L.g+h+.015,wC,false)});if(n)LB.push([n,r[1]?`${(r[1]*r[2]).toFixed(1)} م²`:'',(x1+x2)/2,(z1+z2)/2,(x2-x1)<3.2])});
+box(PL,9.85,14.8,10.07,13.3,.05,.1,M(0xb9cfc9),false);
+LB.push(["فناء","",12.3,11.7],["موقف","",12.1,23]);
+function label(t,s,x,z,sm){const c=document.createElement('canvas');c.width=512;c.height=s?190:120;const k=c.getContext('2d');k.textAlign='center';k.direction='rtl';k.fillStyle='rgba(255,255,255,.9)';const w=sm?300:440;k.fillRect((512-w)/2,8,w,c.height-16);k.fillStyle='#161616';k.font='600 60px "IBM Plex Sans Arabic", Tahoma';k.fillText(t,256,s?84:82);if(s){k.fillStyle='#13979c';k.font='400 44px "IBM Plex Sans Arabic", Tahoma';k.fillText(s,256,150)}const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const W=sm?2.3:3.4;sp.scale.set(W,W*c.height/512,1);sp.position.set(X(x),3.2,Z(z));sp.renderOrder=9;PL.add(sp)}
+const fl=document.fonts?Promise.all([document.fonts.load('600 60px "IBM Plex Sans Arabic"'),document.fonts.load('400 44px "IBM Plex Sans Arabic"')]).catch(()=>0):Promise.resolve();
+Promise.race([fl,new Promise(r=>setTimeout(r,2500))]).then(()=>LB.forEach(a=>label(...a)));
+
+// ---------- views
+const UNITS={g:[GG,mg],f1:[G1,m1],f2:[G2,m2]};
+const ghost=(m,on)=>Object.values(m).forEach(x=>{if(x===m.rl)return;x.transparent=on;x.opacity=on?.1:1;x.depthWrite=!on;x.needsUpdate=true});
+const CAMS={street:[[-15,1.75,30.5],[.5,5.4,10]],aerial:[[-19,22,32],[0,4,3]],g:[[-22,13,30],[0,1.8,3]],f1:[[-24,17,30],[0,5.4,2]],f2:[[-20,24,26],[0,8.6,0]],plan:[[-1,27,15],[0,0,.5]]};
+const far=(c)=>{const[p,t]=c;const T=new THREE.Vector3(...t),k=fig.clientWidth<560?(c===CAMS.street?1.15:1.45):1;return[new THREE.Vector3(...p).sub(T).multiplyScalar(k).add(T),T]};
+let tw=null;const fly=c=>{const[p1,t1]=far(c);tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1,t1,k:0}};
+{const[p,t]=far(CAMS.street);cam.position.copy(p);ctl.target.copy(t)}
+function setView(v){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));showSpec(v);const pl=v==='plan';PL.visible=pl;GG.visible=G1.visible=G2.visible=!pl;Object.entries(UNITS).forEach(([k,[,m]])=>ghost(m,!pl&&UNITS[v]&&k!==v));fly(CAMS[v])}
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+ctl.addEventListener('start',()=>{tw=null});
+function size(){const w=fig.clientWidth,h=fig.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?52:36;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(fig);size();
+document.getElementById('load').remove();
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+{const q=location.search.match(/v=(\w+)/);if(q&&CAMS[q[1]]){setView(q[1]);tw.k=.999}}
+(function loop(){requestAnimationFrame(loop);if(tw){tw.k=Math.min(1,tw.k+(rm?1:.03));const e=1-Math.pow(1-tw.k,3);cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(tw.k>=1)tw=null}ctl.update();ren.render(scene,cam)})();
+}
+}
+</script>
+</body>
+</html>
