@@ -12,22 +12,23 @@
    PICTURE: نموذج ثلاثي الأبعاد بمواد حقيقية وسياق عمراني + مسقط وواجهة SVG بأسلوب CAD
    COLOUR and TYPE: ورق أبيض دافئ، حبر أسود، رمادي خرساني، فيروزي واحد للتمييز؛ IBM Plex Sans Arabic
    LAYOUT: شريط عنوان كلوحة رسم، الرندر بعرض كامل، اللوحات في إطارات بختم، ثم التقرير */
-:root{color-scheme:light dark;--paper:light-dark(#f6f5f2,#121212);--sheet:light-dark(#fff,#1a1a19);--ink:light-dark(#161616,#ecebe7);--mute:light-dark(#76736d,#9b988f);--rule:light-dark(#d9d6cf,#33322f);--tq:#13979c;--tqs:light-dark(#e6f4f4,#10292a)}
+:root{color-scheme:light dark;--paper:light-dark(#efe9df,#15191b);--sheet:light-dark(#fbf8f3,#1c2124);--ink:light-dark(#1f2427,#ece6dc);--mute:light-dark(#7a7168,#a39a8f);--rule:light-dark(#d8cfc2,#353b3e);--tq:light-dark(#0d7a80,#3fb8bd);--cu:light-dark(#a95f34,#d98c5f);--band:#1f2427;--tqs:light-dark(#dcefef,#12302f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
 .band{padding-block:clamp(28px,4.5vw,64px)}
 h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;font-weight:300;margin:0;text-wrap:balance}
-h1 b{font-weight:600}
+h1 b{font-weight:600;color:var(--tq)}
 h2{font-size:clamp(22px,2.8vw,32px);line-height:1.15;font-weight:400;margin:0 0 18px;text-wrap:balance}
 h3{font-size:16px;font-weight:600;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch}
 .mute{color:var(--mute)}
 /* title block */
-.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink);margin-top:22px;font-size:13px}
-.tb div{padding:8px 12px;border-inline-start:1px solid var(--ink)}.tb div:first-child{border-inline-start:0}
+.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--ink);margin-top:22px;font-size:13px;background:var(--sheet)}
+.tb div{padding:8px 12px;border-inline-start:1px solid var(--ink)}.tb div:last-child{background:var(--tq);color:#fff}.tb div:last-child span{color:#d7eeee}.tb div:first-child{border-inline-start:0}
 .tb span{display:block;color:var(--mute);font-size:12px}.tb b{font-weight:500}
+.topbar{background:var(--band);color:#e9e3d8;border-bottom:4px solid var(--tq)}.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-size:13px;flex-wrap:wrap}.topbar b{font-weight:600;letter-spacing:0;font-size:15px}.topbar b i{font-style:normal;color:#5fc7cb}.topbar span{color:#b9b0a4}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-top:clamp(22px,4vw,44px)}
 .mark{font-size:13px;letter-spacing:0;color:var(--mute);text-align:left;line-height:1.5}
 .mark b{display:block;color:var(--ink);font-weight:600;font-size:15px}
@@ -35,9 +36,9 @@ p{margin:0 0 12px;max-width:68ch}
 .tabs{display:flex;flex-wrap:wrap;border:1px solid var(--ink);border-bottom:0;margin-top:26px}
 .tabs button{flex:1 1 auto;font:inherit;font-size:14px;min-height:46px;padding:0 14px;border:0;border-inline-start:1px solid var(--ink);background:var(--sheet);color:var(--ink);cursor:pointer}
 .tabs button:first-child{border-inline-start:0}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tabs button[aria-pressed=true]{background:var(--band);color:#fff;box-shadow:inset 0 -4px 0 var(--tq)}
 button:focus-visible{outline:2px solid var(--tq);outline-offset:-4px}
-.fig{position:relative;height:clamp(380px,68vh,700px);border:1px solid var(--ink);background:#e9e7e2}
+.fig{position:relative;height:clamp(380px,68vh,700px);border:1px solid var(--ink);background:#e7dfd2}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-size:14px}
 .cap{position:absolute;inset-inline-end:14px;bottom:12px;font-size:12px;color:#4a4844;background:rgba(255,255,255,.75);padding:3px 10px}
@@ -49,7 +50,7 @@ button:focus-visible{outline:2px solid var(--tq);outline-offset:-4px}
 /* concept */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:1px solid var(--ink)}
 .cols>div{padding:18px 0 6px;padding-inline-end:24px}
-.cols h3::before{content:"";display:inline-block;width:8px;height:8px;background:var(--tq);margin-inline-end:8px;vertical-align:middle}
+.cols h3::before{content:"";display:inline-block;width:8px;height:8px;background:var(--cu);margin-inline-end:8px;vertical-align:middle}
 /* sheets */
 .sheets{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
 .sheet{background:var(--sheet);border:1px solid var(--ink);display:flex;flex-direction:column}
@@ -63,16 +64,16 @@ th,td{padding:10px 14px;border-bottom:1px solid var(--rule);text-align:start}
 th{font-weight:500;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink)}
 td.n,th.n{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.t td{font-weight:600;border-bottom:0;border-top:1px solid var(--ink)}
-.hl{color:var(--tq);font-weight:600}
+.hl{color:var(--cu);font-weight:600}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-.note{border-inline-start:3px solid var(--tq);padding:4px 16px;margin:0 0 14px}
+.note{border-inline-start:3px solid var(--cu);padding:4px 16px;margin:0 0 14px}
 .note b{font-weight:600}
 .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);margin-bottom:20px;background:var(--sheet)}
 .kp div{padding:14px 16px;border-inline-start:1px solid var(--rule)}.kp div:first-child{border-inline-start:0}
 .kp b{display:block;font-size:clamp(20px,2.6vw,28px);font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kp span{font-size:12px;color:var(--mute)}
 .bar{display:grid;grid-template-columns:140px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px;margin:9px 0}
-.bar i{display:block;height:14px;background:var(--ink)}.bar i.m{background:var(--tq)}
+.bar i{display:block;height:14px;background:var(--ink)}.bar i.m{background:var(--cu)}
 .bar em{font-style:normal;text-align:left;font-variant-numeric:tabular-nums}
 ol.st{list-style:none;padding:0;margin:0;border-top:1px solid var(--ink)}
 ol.st li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
@@ -84,6 +85,7 @@ ol.st b{font-weight:600}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="wrap"><b>بنان عسيري <i>·</i> تصميم معماري وتسويق عقاري</b><span>ملف تقديم · مشروع 124-TH</span></div></div>
 <header class="wrap">
   <div class="head">
     <h1>سكن <b>ثلاثة أدوار مفرزة</b><br>قطعة 124 · حي التحلية، الخبر</h1>
@@ -229,11 +231,11 @@ document.getElementById('fun').innerHTML=fu.map(([l,v,m])=>`<div class="bar"><sp
 {
 const s=22,ox=48,oy=40,P=(x,z)=>[ox+x*s,oy+z*s],W=15*s+ox+40,H=26*s+oy+112;
 const svg=document.getElementById('plan');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-let o=`<defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width=".6" opacity=".45"/></pattern><pattern id="dt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#13979c"/></pattern></defs>`;
+let o=`<defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width=".6" opacity=".45"/></pattern><pattern id="dt" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#0d7a80"/></pattern></defs>`;
 const rect=(x1,x2,z1,z2,a)=>{const[a1,b1]=P(x1,z1),[a2,b2]=P(x2,z2);return `<rect x="${a1}" y="${b1}" width="${a2-a1}" height="${b2-b1}" ${a}/>`};
 o+=rect(0,15,0,26,'fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="8 4 2 4"');
 o+=rect(.15,14.85,.15,1.93,'fill="url(#hx)"');
-o+=rect(9.85,14.8,10.07,13.3,'fill="url(#dt)" stroke="#13979c" stroke-width=".8"');
+o+=rect(9.85,14.8,10.07,13.3,'fill="url(#dt)" stroke="#0d7a80" stroke-width=".8"');
 o+=rect(9.5,14.8,20.3,25.85,'fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="4 3"');
 // car
 {const[a,b]=P(11.05,21.0);o+=`<rect x="${a}" y="${b}" width="${1.9*s}" height="${4.5*s}" rx="9" fill="none" stroke="currentColor" stroke-width=".7" opacity=".6"/>`}
@@ -255,7 +257,7 @@ const win=(x1,z1,x2,z2)=>{const[a,b]=P(x1,z1),[c,d]=P(x2,z2);return `<rect x="${
 // labels
 ROOMS.forEach(r=>{if(!r[0])return;const[a,b]=P((r[3]+r[4])/2,(r[5]+r[6])/2);const sm=(r[4]-r[3])<3.2;o+=`<text x="${a}" y="${b-(r[1]?3:-3)}" text-anchor="middle" font-size="${sm?8.5:11}" font-weight="500" fill="currentColor">${r[0]}</text>`;if(r[1])o+=`<text x="${a}" y="${b+11}" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".65">${r[1].toFixed(2)}×${r[2].toFixed(2)} · ${(r[1]*r[2]).toFixed(1)} م²</text>`});
 const lab=(t,x,z,c)=>{const[a,b]=P(x,z);o+=`<text x="${a}" y="${b}" text-anchor="middle" font-size="9.5" fill="${c||'currentColor'}">${t}</text>`};
-lab('فناء',12.3,11.9,'#13979c');lab('موقف سيارة',12.15,20.9);lab('ارتداد خلفي 2.00',7.5,1.25);
+lab('فناء',12.3,11.9,'#0d7a80');lab('موقف سيارة',12.15,20.9);lab('ارتداد خلفي 2.00',7.5,1.25);
 // dimensions
 const dimH=(x1,x2,z,t)=>{const[a,b]=P(x1,z),[c]=P(x2,z);return `<line x1="${a}" y1="${b}" x2="${c}" y2="${b}" stroke="currentColor" stroke-width=".6"/>${[a,c].map(q=>`<line x1="${q-3}" y1="${b+3}" x2="${q+3}" y2="${b-3}" stroke="currentColor" stroke-width="1"/><line x1="${q}" y1="${b-6}" x2="${q}" y2="${b+6}" stroke="currentColor" stroke-width=".4"/>`).join('')}<text x="${(a+c)/2}" y="${b-5}" text-anchor="middle" font-size="9" fill="currentColor">${t}</text>`};
 const dimV=(z1,z2,x,t)=>{const[a,b]=P(x,z1),[,d]=P(x,z2);return `<line x1="${a}" y1="${b}" x2="${a}" y2="${d}" stroke="currentColor" stroke-width=".6"/>${[b,d].map(q=>`<line x1="${a-3}" y1="${q+3}" x2="${a+3}" y2="${q-3}" stroke="currentColor" stroke-width="1"/><line x1="${a-6}" y1="${q}" x2="${a+6}" y2="${q}" stroke="currentColor" stroke-width=".4"/>`).join('')}<text x="${a-6}" y="${(b+d)/2}" text-anchor="middle" font-size="9" fill="currentColor" transform="rotate(-90 ${a-6} ${(b+d)/2})">${t}</text>`};
@@ -273,7 +275,7 @@ const s=24,ox=40,base=330,E=(x,y)=>[ox+x*s,base-y*s],W=15*s+ox+90,H=base+46;
 const svg=document.getElementById('elev');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
 const R=(x1,x2,y1,y2,a)=>{const[a1,b1]=E(x1,y2),[a2,b2]=E(x2,y1);return `<rect x="${a1}" y="${b1}" width="${a2-a1}" height="${b2-b1}" ${a}/>`};
 const ln=(x1,y1,x2,y2,w=.6,ex='')=>{const[a,b]=E(x1,y1),[c,d]=E(x2,y2);return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="currentColor" stroke-width="${w}" ${ex}/>`};
-let o=`<defs><pattern id="st" width="18" height="9.6" patternUnits="userSpaceOnUse"><path d="M0 9.6H18M9 0V4.8M0 4.8H18M0 4.8V9.6" stroke="currentColor" stroke-width=".35" fill="none" opacity=".5"/></pattern><pattern id="gl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line x1="0" y1="0" x2="0" y2="10" stroke="#13979c" stroke-width=".5" opacity=".55"/></pattern></defs>`;
+let o=`<defs><pattern id="st" width="18" height="9.6" patternUnits="userSpaceOnUse"><path d="M0 9.6H18M9 0V4.8M0 4.8H18M0 4.8V9.6" stroke="currentColor" stroke-width=".35" fill="none" opacity=".5"/></pattern><pattern id="gl" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line x1="0" y1="0" x2="0" y2="10" stroke="#0d7a80" stroke-width=".5" opacity=".55"/></pattern></defs>`;
 const G='fill="url(#gl)" stroke="currentColor" stroke-width=".8"';
 // context
 o+=R(-1.2,0,0,2.0,'fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"')+R(15,16.6,0,2.0,'fill="none" stroke="currentColor" stroke-width=".5" opacity=".5"');
@@ -339,26 +341,26 @@ ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMappin
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
 fig.prepend(ren.domElement);
 if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture}
-{const c=document.createElement('canvas');c.width=4;c.height=256;const k=c.getContext('2d');const g=k.createLinearGradient(0,0,0,256);g.addColorStop(0,'#9fb9c6');g.addColorStop(.55,'#dfe4e3');g.addColorStop(1,'#ece8e1');k.fillStyle=g;k.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t}
+{const c=document.createElement('canvas');c.width=4;c.height=256;const k=c.getContext('2d');const g=k.createLinearGradient(0,0,0,256);g.addColorStop(0,'#7fa9ad');g.addColorStop(.5,'#d9dcd2');g.addColorStop(1,'#efe4d2');k.fillStyle=g;k.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;scene.background=t}
 
 const cam=new THREE.PerspectiveCamera(36,1,.1,500);
 const ctl=new THREE.OrbitControls(cam,ren.domElement);
 ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.02;ctl.minDistance=8;ctl.maxDistance=110;
 
 scene.add(new THREE.HemisphereLight(0xf3f6f8,0xb9ad98,.25));
-const sun=new THREE.DirectionalLight(0xfff1df,2.4);sun.position.set(-26,38,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
+const sun=new THREE.DirectionalLight(0xffe6c8,2.5);sun.position.set(-26,38,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:120});scene.add(sun);
 
 const X=m=>m-7.5,Z=m=>m-13;
 const M=(c,o={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({roughness:.9,metalness:0,envMapIntensity:.55},o));m.color.setHex(c).convertSRGBToLinear();return m};
-const mats=()=>({pl:M(0xf3f1ec,{roughness:.92}),st:M(0xcbb594,{roughness:.8}),wd:M(0x8a5a37,{roughness:.62}),br:M(0x34302b,{roughness:.38,metalness:.7}),gl:M(0x1f2c31,{roughness:.04,metalness:.95,envMapIntensity:1.2}),rl:M(0xbfd4d8,{roughness:.05,metalness:.2,transparent:true,opacity:.35}),fl:M(0xcfc6b8,{roughness:.85}),tq:M(0x13979c,{roughness:.5}),cu:M(0xb9b4ab,{roughness:1}),gr:M(0x7f8f68,{roughness:1,flatShading:true})});
+const mats=()=>({pl:M(0xf3f1ec,{roughness:.92}),st:M(0xc4a57e,{roughness:.8}),wd:M(0x9a5a32,{roughness:.6}),br:M(0x34302b,{roughness:.38,metalness:.7}),gl:M(0x1f2c31,{roughness:.04,metalness:.95,envMapIntensity:1.2}),rl:M(0xbfd4d8,{roughness:.05,metalness:.2,transparent:true,opacity:.35}),fl:M(0xcfc6b8,{roughness:.85}),tq:M(0x0d7a80,{roughness:.5}),cu:M(0xb9b4ab,{roughness:1}),gr:M(0xcdbf9f,{roughness:1,flatShading:true})});
 function box(g,x1,x2,z1,z2,y1,y2,m,sh=true){const b=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(x2-x1),Math.abs(y2-y1),Math.abs(z2-z1)),m);b.position.set(X((x1+x2)/2),(y1+y2)/2,Z((z1+z2)/2));b.castShadow=sh;b.receiveShadow=true;g.add(b);return b}
 // window on side face: side 'e' (x=13.07) 'w' (x=1.96) 'b' (z=1.93) 'f'
 function win(g,m,side,a1,a2,y1,y2,face){const t=.06,f=.07;if(side==='e'||side==='w'){const x=face,d=side==='e'?1:-1;box(g,x-d*.05,x+d*.01,a1,a2,y1,y2,m.gl,false);box(g,x,x+d*t,a1-f,a2+f,y2,y2+f,m.br,false);box(g,x,x+d*t,a1-f,a2+f,y1-f,y1,m.br,false);box(g,x,x+d*t,a1-f,a1,y1,y2,m.br,false);box(g,x,x+d*t,a2,a2+f,y1,y2,m.br,false);box(g,x,x+d*.25,a1-.1,a2+.1,y1-.14,y1-.07,m.pl,false)}else{const z=face,d=side==='f'?1:-1;box(g,a1,a2,z-d*.05,z+d*.01,y1,y2,m.gl,false);box(g,a1-f,a2+f,z,z+d*t,y2,y2+f,m.br,false);box(g,a1-f,a2+f,z,z+d*t,y1-f,y1,m.br,false);box(g,a1-f,a1,z,z+d*t,y1,y2,m.br,false);box(g,a2,a2+f,z,z+d*t,y1,y2,m.br,false)}}
 
 // environment
 const env=new THREE.Group();scene.add(env);const em=mats();
-const gp=new THREE.Mesh(new THREE.PlaneGeometry(260,260),M(0xd9d4ca));gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;env.add(gp);
+const gp=new THREE.Mesh(new THREE.PlaneGeometry(260,260),M(0xddd2c0));gp.rotation.x=-Math.PI/2;gp.receiveShadow=true;env.add(gp);
 box(env,-40,55,28.6,37.6,0,.03,M(0x4b4e50,{roughness:.95}),false);
 for(let x=-38;x<55;x+=6)box(env,x,x+3,33,33.15,.03,.035,M(0xe9e7e2),false);
 box(env,-40,55,26,28.6,0,.16,M(0xcdc8be),false);box(env,-40,55,37.6,40.2,0,.16,M(0xcdc8be),false);
@@ -368,7 +370,7 @@ box(env,9.5,14.8,20.3,25.85,.05,.07,M(0xa9a59d),false);
 // boundary walls
 [[0,15,0,.25],[0,.25,0,26],[14.75,15,0,26]].forEach(r=>{box(env,...r,0,2.1,em.pl);box(env,r[0]-.04,r[1]+.04,r[2]-.04,r[3]+.04,2.1,2.18,em.cu)});
 // context neighbours (clay)
-const clay=M(0xe7e4de,{roughness:1});
+const clay=M(0xe6ddd0,{roughness:1});
 box(env,-15,-.6,2,24.5,0,7.2,clay);box(env,15.6,30,3,25,0,6.8,clay);box(env,0,15,-16,-.6,0,7.8,clay);box(env,-15,-.6,-16,1.4,0,6.4,clay);box(env,15.6,30,-16,2.4,0,9.4,clay);
 box(env,-12,4,50,64,0,8.4,clay);box(env,6,22,50,64,0,10.2,clay);box(env,24,40,50,64,0,6.6,clay);
 // trees
@@ -438,7 +440,7 @@ const LB=[];
 ROOMS.forEach(r=>{const[n,,,x1,x2,z1,z2,wet]=r;box(PL,x1,x2,z1,z2,L.g,L.g+.03,wet?fB:fW,false);const h=2.3,w=.13;[[x1,x2,z1,z1+w],[x1,x2,z2-w,z2],[x1,x1+w,z1,z2],[x2-w,x2,z1,z2]].forEach(q=>{box(PL,...q,L.g,L.g+h,wW);box(PL,...q,L.g+h,L.g+h+.015,wC,false)});if(n)LB.push([n,r[1]?`${(r[1]*r[2]).toFixed(1)} م²`:'',(x1+x2)/2,(z1+z2)/2,(x2-x1)<3.2])});
 box(PL,9.85,14.8,10.07,13.3,.05,.1,M(0xb9cfc9),false);
 LB.push(["فناء","",12.3,11.7],["موقف","",12.1,23]);
-function label(t,s,x,z,sm){const c=document.createElement('canvas');c.width=512;c.height=s?190:120;const k=c.getContext('2d');k.textAlign='center';k.direction='rtl';k.fillStyle='rgba(255,255,255,.9)';const w=sm?300:440;k.fillRect((512-w)/2,8,w,c.height-16);k.fillStyle='#161616';k.font='600 60px "IBM Plex Sans Arabic", Tahoma';k.fillText(t,256,s?84:82);if(s){k.fillStyle='#13979c';k.font='400 44px "IBM Plex Sans Arabic", Tahoma';k.fillText(s,256,150)}const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const W=sm?2.3:3.4;sp.scale.set(W,W*c.height/512,1);sp.position.set(X(x),3.2,Z(z));sp.renderOrder=9;PL.add(sp)}
+function label(t,s,x,z,sm){const c=document.createElement('canvas');c.width=512;c.height=s?190:120;const k=c.getContext('2d');k.textAlign='center';k.direction='rtl';k.fillStyle='rgba(255,255,255,.9)';const w=sm?300:440;k.fillRect((512-w)/2,8,w,c.height-16);k.fillStyle='#161616';k.font='600 60px "IBM Plex Sans Arabic", Tahoma';k.fillText(t,256,s?84:82);if(s){k.fillStyle='#0d7a80';k.font='400 44px "IBM Plex Sans Arabic", Tahoma';k.fillText(s,256,150)}const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:false}));const W=sm?2.3:3.4;sp.scale.set(W,W*c.height/512,1);sp.position.set(X(x),3.2,Z(z));sp.renderOrder=9;PL.add(sp)}
 const fl=document.fonts?Promise.all([document.fonts.load('600 60px "IBM Plex Sans Arabic"'),document.fonts.load('400 44px "IBM Plex Sans Arabic"')]).catch(()=>0):Promise.resolve();
 Promise.race([fl,new Promise(r=>setTimeout(r,2500))]).then(()=>LB.forEach(a=>label(...a)));
 
