@@ -170,6 +170,15 @@ nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1;color
 .contact .brand{font-family:'El Messiri';font-size:clamp(60px,12vw,120px);color:var(--goldl);line-height:1}
 .contact .who{font-family:'El Messiri';font-size:clamp(34px,5vw,54px);margin-top:10px}
 .contact p{color:#BFD3D1;font-size:18px}
+.partners{display:flex;align-items:flex-end;justify-content:center;gap:clamp(28px,6vw,72px);margin-top:44px;flex-wrap:wrap}
+.partners .pt{display:flex;flex-direction:column;align-items:center;gap:16px}
+.partners .lgbox{height:150px;display:flex;align-items:center;justify-content:center}
+.partners .eb{justify-content:center;margin:0}
+.partners img{display:block;height:auto}
+.lg-as{width:clamp(190px,24vw,260px)}
+.lg-mw{width:clamp(130px,15vw,170px)}
+.pt-sep{width:1px;height:120px;align-self:center;margin-top:30px;background:linear-gradient(transparent,var(--gold),transparent)}
+@media(max-width:560px){.partners{flex-direction:column;align-items:center}.pt-sep{margin-top:0;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}}
 footer{background:#091a1c;color:#7E9C9B;font-size:13px;text-align:center;padding:26px 18px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -310,9 +319,11 @@ footer{background:#091a1c;color:#7E9C9B;font-size:13px;text-align:center;padding
 <section class="dark contact" id="contact" style="background:linear-gradient(rgba(14,35,38,.88),rgba(14,35,38,.96)),url(img/aerial.jpg) center/cover"><div class="wrap">
 <div class="brand rv">رُطَب</div>
 <p class="serif rv" style="color:#fff;font-size:22px">RUTAB DISTRICT</p>
-<p class="eb rv" style="justify-content:center;margin-top:40px">التسويق الحصري</p>
-<div class="who rv">أصالة</div>
-<p class="rv" style="margin-top:6px">إعداد الدراسة: مواقع العقارية</p>
+<div class="partners rv">
+<div class="pt"><p class="eb">التسويق الحصري</p><div class="lgbox"><img src="img/logo-asalah.png" alt="أصالة · Asalah" class="lg-as"></div></div>
+<span class="pt-sep" aria-hidden="true"></span>
+<div class="pt"><p class="eb">إعداد الدراسة</p><div class="lgbox"><img src="img/logo-mawaqe.png" alt="مواقع العقارية · Mawaqe Real Estate" class="lg-mw"></div></div>
+</div>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px" class="rv">
 <a class="btn gold" href="Rutab-Brochure.pdf" target="_blank" rel="noopener">⬇ حمّل البروشور PDF</a>
 <a class="btn ghost" href="3d/" target="_blank" rel="noopener">الجولة ثلاثية الأبعاد</a>
