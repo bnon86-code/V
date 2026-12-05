@@ -51,6 +51,7 @@ section{padding:64px 0}
 .tour .ov b{font-size:30px;font-weight:900;color:#fff}.tour .ov span{color:#efe6d6}
 .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:86px;height:86px;border-radius:50%;background:rgba(216,194,156,.92);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(216,194,156,.25)}
 .play i{width:0;height:0;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent var(--deep);margin-left:6px}
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}.inv div{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;font-weight:700;font-size:13px;color:#5d574d;box-shadow:0 4px 14px rgba(13,59,64,.07)}.inv b{display:block;font-size:26px;color:var(--teal);font-weight:900}
 .rooms{display:flex;gap:10px;overflow-x:auto;margin-top:16px;padding-bottom:6px;scroll-snap-type:x mandatory}
 .rooms a{flex:none;width:44%;max-width:220px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
 .rooms img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:16px;display:block}
@@ -115,7 +116,11 @@ footer img{width:120px}
   <div>
    <div class="eb">VIRTUAL TOUR</div>
    <h2>تجوّل داخل<br>شقة D</h2>
-   <p>157.73 م² · 3 غرف نوم · مجلس مستقل · صالة مفتوحة. شوف الغرف وحدة وحدة، والمخطط بالمقاسات، واحسب قسطك الشهري.</p>
+   <p>157.73 م² · مساحة تكفي العائلة كلها. شوف الغرف وحدة وحدة، والمخطط بالمقاسات، واحسب قسطك الشهري.</p>
+   <div class="inv">
+    <div><b>3</b>غرف نوم</div><div><b>1</b>غرفة خادمة</div><div><b>4</b>دورات مياه</div>
+    <div><b>1</b>مجلس مستقل</div><div><b>1</b>غرفة غسيل</div><div><b>1</b>بلكونة</div>
+   </div>
    <div class="rooms">
     <a href="tour/"><img src="tour/img/majlis.jpg" alt="" loading="lazy"><span>المجلس</span></a>
     <a href="tour/"><img src="tour/img/living.jpg" alt="" loading="lazy"><span>الصالة والطعام</span></a>
@@ -124,6 +129,7 @@ footer img{width:120px}
     <a href="tour/"><img src="tour/img/kids.jpg" alt="" loading="lazy"><span>غرفة الأطفال</span></a>
     <a href="tour/"><img src="tour/img/bath.jpg" alt="" loading="lazy"><span>الحمام</span></a>
     <a href="tour/"><img src="tour/img/door1.jpg" alt="" loading="lazy"><span>من باب الشقة</span></a>
+    <a href="tour/"><img src="tour/img/maid_v.jpg" alt="" loading="lazy"><span>غرفة الخادمة</span></a>
    </div>
    <div class="note">تصميم داخلي تخيّلي · الأثاث للتوضيح</div>
   </div>
@@ -150,7 +156,7 @@ footer img{width:120px}
    <div class="m"><div class="l"><div class="k">A</div><div><b>95 م²</b><small>الأصغر مساحة</small></div></div></div>
    <div class="m"><div class="l"><div class="k">B</div><div><b>133.08 م²</b></div></div></div>
    <div class="m"><div class="l"><div class="k">C</div><div><b>141.27 م²</b><small>روف</small></div></div></div>
-   <div class="m hl"><div class="l"><div class="k">D</div><div><b>157.73 م²</b><small>3 غرف نوم · مجلس · في الجولة الافتراضية</small></div></div><a href="tour/" style="color:#A88E62;font-weight:800;text-decoration:none">الجولة ←</a></div>
+   <div class="m hl"><div class="l"><div class="k">D</div><div><b>157.73 م²</b><small>3 غرف نوم + غرفة خادمة · مجلس · 4 دورات مياه</small></div></div><a href="tour/" style="color:#A88E62;font-weight:800;text-decoration:none">الجولة ←</a></div>
    <div class="m"><div class="l"><div class="k">E</div><div><b>178 م²</b><small>شقة 98 م² + سطح خاص 80 م² · الأكبر مساحة</small></div></div></div>
   </div>
  </div>
