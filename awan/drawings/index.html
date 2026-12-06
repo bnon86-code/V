@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برج أوان — المخططات ثلاثية الأبعاد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a developer's flowing investor file, calm luxury
+   IDEA a lacquered architectural model box: the tower lifted floor by floor out of a flowing teal ribbon
+   PICTURE exploded 3D tower on the cover, then each floor plan as a cut-away isometric model
+   COLOUR deep teal #0b2a33 ground, turquoise #1fc7c1, sand #e9c79a, gold #b8893f, white panels
+   TYPE Tajawal 800 + Tajawal 400
+   LAYOUT flowing cover (title + 3D tower), curved divider, plan viewer with chips and an info card; phone stacks */
+:root{color-scheme:light;--deep:#0b2a33;--tq:#1fc7c1;--sand:#e9c79a;--gold:#b8893f;--ink:#14252b;--mut:#5f7177;--paper:#f7f5f0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.cover{position:relative;background:radial-gradient(120% 90% at 80% 20%,#124452 0%,#0b2a33 55%,#071c22 100%);color:#eef7f7;overflow:hidden;padding:clamp(24px,4vw,56px) max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;min-height:min(92svh,860px)}
+.ribbons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brand{position:relative;z-index:2;display:grid;gap:14px;align-content:center}
+.brand img{width:86px;height:86px;border-radius:22px;background:#fff;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.brand h1{margin:0;font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.brand .sub{font-size:clamp(17px,2vw,21px);color:#bcd3d6;max-width:34ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.fact b{color:var(--sand);font-weight:800;margin-inline-start:6px}
+.stage{position:relative;z-index:2;height:min(70svh,640px);min-height:380px}
+.stage canvas{width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+.ctrl{position:absolute;bottom:6px;inset-inline:0;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
+.ctrl label{font-size:14px;color:#bcd3d6}
+#ex{width:min(260px,60%);accent-color:var(--tq);height:30px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:10px;border-radius:18px;overflow:hidden;max-width:520px}.roles div{background:rgba(255,255,255,.06);padding:10px 14px}.roles span{display:block;font-size:13px;color:#9fbcc0}.roles b{font-size:16px;color:#fff;font-weight:700}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:110px;z-index:1}
+@media(max-width:820px){.cover{grid-template-columns:minmax(0,1fr);padding-bottom:110px}.stage{height:58svh}}
+</style>
+<header class="cover">
+  <svg class="ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="rg1" x1="0" x2="1"><stop offset="0" stop-color="#1fc7c1" stop-opacity="0"/><stop offset=".5" stop-color="#1fc7c1" stop-opacity=".55"/><stop offset="1" stop-color="#1fc7c1" stop-opacity="0"/></linearGradient>
+      <linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#e9c79a" stop-opacity="0"/><stop offset=".55" stop-color="#e9c79a" stop-opacity=".5"/><stop offset="1" stop-color="#e9c79a" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round" id="rib"></g>
+  </svg>
+  <div class="brand">
+    <img alt="شعار أوان" src="data:image/jpeg;base64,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iimAkNgIgLQe8Me3UFZ07Dicx5ggVOSH6DIIPmFgHtX2HB/y2JwjhDdwi8wTjKHOULGQAAPGIh5SDEIFSTYRGFlQjE7/AE5S9CMCbFCo5ScX/tKJh6a+BBjvWgfMGPRASK18XMUhrkhVyXAwwNpdOaGKCVBAAAXCBeVxb+sIUKHIWEtXSNAubKoeSwl21v4No4VaR0DrkuQ+7lWg9AgFa4pYhQh1em0OfURkEZUOii/apsQgz4iFkNhLwbwHhg2O71QRqYLmsRSweT0wpBLyV50f6iUogqGzODR2QQR9wYPGMiUrybfGUL01zggQk0osihpjILbaFShQf06O5+mCQbQYNroIsoJxUEAg9wgKMVBluHAOhTSoGodsmHCUdDyU5ZP7wFAEGMhSsXOGwyttrypSADBIAaCDxCKaXCRO6Q/X4v/aAAwDAQACAAMAAAAQ888888f888888888887o88888888888oz08888888888Ogs88888888882gf8888888888dQMe88888888Uf8E888888888UGoQ188888888UhTH8888888888gz7888888888rLN/8APPPPPPPPADUIPPPPPPPPPHAAIPPPPPP/xAAiEQACAgIBAwUAAAAAAAAAAAAAAREwITFBYXGhIFBRkbH/2gAIAQMBAT8Q9U5sYt2rdip51whSbCl2fqzyHWx4SWITgbzB1IYsZp4q2Ohp7DPox0+Eaewye8YHS7fCLKNe+f/EACQRAQABAwMDBQEAAAAAAAAAAAEAETAxIWHBQVGxECBAofBQ/9oACAECAQE/EPdS4Zji64uFmopVeCK1VR4ueNzPpPELSZ6B3i0qgCuCanVoCNtLqc67QxZbR6V4n5tiE1/dmFn7nE/Fsehu7r2mFkJtR4iRhVrp8p/hf//EACcQAQACAgEDBAIDAQEAAAAAAAEAESExQUBRYRBxkfCBwaGx0TDx/9oACAEBAAE/EP8Apcp/KiV1dNaa6d15HqAZVYytHuzRq99BlN7qJ1IRau9enZnbNT8hkPz6XVsI/PT4teWdSfO85b6f0nb07VoN22IeQD+Jc+AKXPNtX8J5ZQNapatODBA7zBv26VaI4JNh2Q5ede8QcBYYDAoAMTCmLYZcOLD7lg18VnIbqtjTWbMRlrQpVos/vpF4jPsLL4J+fXWg/eov3mD6wXv0gLT6V6GodgiuEpbvOfSBY2KD0hz+iL2f7ot3d88Yf1Dpb20f+ce+XhNSBissBYxx6x1BUVaXU81ZioSfw4jLayVWCrsvUonuIwABRUDxMaVYPRElt2FfsOPLiH2rVLsC8Azi/Kzjd0vLve0tGK3MeTgCwPQoBaysPy6t+0A4L8o0YUDscHwVf58QztVZELGk/wBdDpEMKM4xQ7YL91lIfVNQ7qJUDgWP5jbuZ9J26F1F9XnH35bb5d+F/XoZz1Pv7xhD7MDG+SMp2s/B0QjhR+xL9V4/k5j6CGc1b4/3jr6eYt5hMMip8Oh0jFSnV6FBOXVmPFP69DOap8f6zPOPntJO2zTKfm+QR0gmpzQHQup9D3mMAsXzgTVAqHyy7XdcoNiYYLmByCuJFKVGXuwZILDTL2lZceb+eXwLle0smJnbVWFNtWl756F1AuPCXeGyvuVNBkQfduX+ZRGybtw8zqOofPYXdJQMXmFmAleVFrb56RYAjcWgVttxFq00/KSWOpgBtV1ONcJC+1mP5lItYT3LD++ktmpcnRYC2Kfnc44WSTY1xfyMpqNbTQDGDENDCIp50yKceEG5sVaVfe/96Ie5TyuCrftLlY4sxFAcynvlYNNW8zEGWNQaBU6ODl7H+xsqDEFJLBhB2B3xrLESENAfMdTDuXZCWQcAZeiewIW3dDysOiY8ACBVHI5ilHnn7oJwKN5zQNMl1iY3OwqI9lAANYmEwhWVLrYLNHJEkauDroARt5GsGaGJ2UNJtRnHnonUZKVqy72lvLfoxdjFFs3kKF9pdx0tChbjhPHkUZZWV1dgmHgFweiWoAh0HEt0QAKnvgRHxJUcjDTTUsxBhLAAGg8GNnEq9IQIWQAKWsdonyh8rYwqWqUKhggCxOSKYiObkZ1JFlNMWdE6xKkmemPTiwvuox//AHIUNLIop3iM1+pQNSs8A24hzlHUAUB4CESgDDi6ZChdU7f8v//Z">
+    <h1>برج أوان</h1>
+    <div class="sub">على كورنيش الخبر، مقابل الميريديان. محلات على الشارع، ودور مكاتب، و144 شقة تمليك، ومرافق خاصة بالسكان، وأربعة بنتهاوس تحت التاج.</div>
+    <div class="facts"><span class="fact">الارتفاع<b>≈ 150 م</b></span><span class="fact">مساحة البناء<b>47,200 م²</b></span><span class="fact">شقق تمليك<b>144</b></span><span class="fact">بنتهاوس<b>4 دوبلكس</b></span></div>
+    <div class="roles"><div><span>المالك</span><b>شركة أوان</b></div><div><span>المطوّر</span><b>مواقع العقارية</b></div><div><span>المسوّق</span><b>أصالة للتسويق العقاري</b></div></div>
+  </div>
+  <div class="stage" id="towerStage">
+    <div class="ctrl"><label for="ex">تفكيك البرج</label><input id="ex" type="range" min="0" max="1" step="0.01" value="0.75"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 10 480 110 720 60 S 1200 10 1440 50 V110 H0Z" fill="#f7f5f0"/><path d="M0 60 C 240 10 480 110 720 60 S 1200 10 1440 50" fill="none" stroke="#b8893f" stroke-width="2" opacity=".6"/></svg>
+</header>
+
+<style>
+.plans{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 70px}
+.plans h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:0 0 6px;line-height:1.1}
+.plans .lead{margin:0 0 18px;color:var(--mut);max-width:62ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #cfdcdc;background:#fff;color:var(--ink);font:600 15px Tajawal,Tahoma,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chip:focus-visible,#ex:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.viewer{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 320px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(11,42,51,.12)}
+.pv{position:relative;height:min(66svh,600px);min-height:360px;background:radial-gradient(120% 100% at 50% 0%,#ffffff 0%,#eef3f3 70%)}
+.pv canvas{width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+.hint{position:absolute;bottom:10px;inset-inline-start:14px;font-size:13px;color:var(--mut)}
+.info{padding:22px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#fff, #f8f6f1)}
+.info .no{color:var(--tq);font-weight:700;font-size:14px}
+.info h3{margin:0;font-size:28px;font-weight:800;line-height:1.1}
+.info p{margin:0}
+.info table{width:100%;border-collapse:collapse;font-size:15px}
+.info td{padding:7px 0;border-bottom:1px solid #e6e2d8}
+.info td:last-child{text-align:left;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:auto}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:5px;vertical-align:-2px}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:0 16px 40px}
+@media(max-width:860px){.viewer{grid-template-columns:minmax(0,1fr)}.pv{height:56svh}}
+</style>
+<section class="plans">
+  <h2>المخططات ثلاثية الأبعاد</h2>
+  <p class="lead">كل دور مقطوع على ارتفاع الجدران، بنفس الأبعاد التي بُنيت عليها دراسة الجدوى. اسحبي النموذج لتدويره، وكبّري بإصبعين.</p>
+  <div class="chips" id="chips" role="toolbar" aria-label="الأدوار"></div>
+  <div class="viewer">
+    <div class="pv" id="planStage"><div class="hint">اسحبي للتدوير · قرّبي بإصبعين</div></div>
+    <aside class="info" id="info" aria-live="polite"></aside>
+  </div>
+</section>
+<p class="foot">المالك: شركة أوان · المطوّر: مواقع العقارية · المسوّق: أصالة للتسويق العقاري<br>تصميم مفاهيمي — الأبعاد تقديرية وتُعتمد بعد الرفع المساحي واشتراطات أمانة المنطقة الشرقية.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* flowing ribbons on the cover */
+const rib=document.getElementById('rib');let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+rib.innerHTML=Array.from({length:14},(_,i)=>{const y=120+i*52,a=rnd()*160,b=rnd()*160;
+  return `<path d="M-40 ${y} C 360 ${y-120+a} 760 ${y+140-b} 1480 ${y-60+a/2}" stroke="url(#${i%3?'rg1':'rg2'})" stroke-width="${i%4?1.2:2.4}" opacity="${.35+rnd()*.5}"/>`}).join('');
+
+const COL={retail:0xe6dccb,fnb:0xe0b170,lobby:0xeee7dc,office:0xc9d5da,suite:0xe6d8c2,corridor:0x8fd6d9,service:0xb9c2c7,park:0xcfd5d8,amenity:0xe3c693,unit:0xd8b680,glassfloor:0x9fe0e8,pool:0x5fd3df,deck:0xe3d3b8};
+const LEG=[['retail','تجاري'],['fnb','مطاعم وضيافة'],['office','مكاتب'],['suite','شقق'],['amenity','مرافق السكان'],['corridor','حركة'],['service','خدمات'],['unit','بنتهاوس']];
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+const glassM=new THREE.MeshStandardMaterial({color:0x9fd8e2,transparent:true,opacity:.28,roughness:.05,metalness:.1,depthWrite:false});
+const wallM=M(0xf1ede4),coreM=M(0x8f9ba1),inkM=M(0x2b3a40),goldM=M(0xb8893f,{metalness:.7,roughness:.3}),woodM=M(0x8a6447);
+const box=(g,w,h,d,mat,x,y,z,cast=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;g.add(m);return m};
+const label=(g,t,x,y,z,size=2.2,col='#14252b')=>{const c=document.createElement('canvas'),k=c.getContext('2d');k.font='700 64px Tajawal, Tahoma';const w=k.measureText(t).width+40;c.width=w;c.height=96;
+  k.font='700 64px Tajawal, Tahoma';k.direction='rtl';k.textAlign='center';k.textBaseline='middle';k.lineWidth=12;k.strokeStyle='rgba(255,255,255,.92)';k.strokeText(t,w/2,50);k.fillStyle=col;k.fillText(t,w/2,50);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(size*w/96,size,1);s.position.set(x,y,z);s.renderOrder=10;g.add(s);return s};
+const WH=1.5;
+/* plan → model. units metres, plan x→x, plan y→z */
+const build=(P,opt={})=>{const g=new THREE.Group(),{x:gx,y:gy,w:gw,h:gh}=P.glass;
+  box(g,gw+1,.5,gh+1,M(0xeeeae2),gx+gw/2,-.25,gy+gh/2);
+  if(P.extra)P.extra.forEach(e=>box(g,e.w+1,.5,e.h+1,M(0xeeeae2),e.x+e.w/2,-.25,e.y+e.h/2));
+  (P.rooms||[]).forEach(([x,y,w,h,t,type,lb=true])=>{box(g,w-.1,.08,h-.1,M(COL[type]||0xf3efe7),x+w/2,.04,y+h/2,false);
+    if(type!=='corridor'&&type!=='lobby'&&type!=='glassfloor'&&type!=='pool'&&type!=='deck'){const th=.18;
+      box(g,w,WH,th,wallM,x+w/2,WH/2,y);box(g,w,WH,th,wallM,x+w/2,WH/2,y+h);box(g,th,WH,h,wallM,x,WH/2,y+h/2);box(g,th,WH,h,wallM,x+w,WH/2,y+h/2)}
+    if(t&&lb&&opt.labels!==false)label(g,t,x+w/2,WH+1.6,y+h/2,Math.min(opt.ls||1.6,w*.32))});
+  const perim=(x,y,w,h)=>{const H=2.2;box(g,w,H,.25,glassM,x+w/2,H/2,y,false);box(g,w,H,.25,glassM,x+w/2,H/2,y+h,false);box(g,.25,H,h,glassM,x,H/2,y+h/2,false);box(g,.25,H,h,glassM,x+w,H/2,y+h/2,false);
+    for(let t=0;t<=w;t+=3){box(g,.15,H,.3,inkM,x+t,H/2,y,false);box(g,.15,H,.3,inkM,x+t,H/2,y+h,false)}for(let t=0;t<=h;t+=3){box(g,.3,H,.15,inkM,x,H/2,y+t,false);box(g,.3,H,.15,inkM,x+w,H/2,y+t,false)}};
+  perim(gx,gy,gw,gh);(P.extra||[]).forEach(e=>perim(e.x,e.y,e.w,e.h));
+  if(P.fins){const{x,y,w,h}=P.glass;for(let t=x+1.2;t<x+w;t+=2.4){box(g,.35,2.2,1,M(0xe7e1d4),t,1.1,y-.7);box(g,.35,2.2,1,M(0xe7e1d4),t,1.1,y+h+.7)}for(let t=y+1.2;t<y+h;t+=2.4){box(g,1,2.2,.35,M(0xe7e1d4),x-.7,1.1,t);box(g,1,2.2,.35,M(0xe7e1d4),x+w+.7,1.1,t)}}
+  if(P.core){const[cx,cy,cw,ch]=P.core;box(g,cw,WH+.6,ch,coreM,cx,(WH+.6)/2,cy);for(let i=0;i<3;i++)box(g,cw/3-.5,.05,2.4,M(0xffffff),cx-cw/3+i*cw/3,WH+.65,cy-ch/2+1.5,false);if(opt.labels!==false)label(g,'القلب',cx,WH+2.4,cy,1.3,'#5f7177')}
+  (P.cols||[]).forEach(([x,y])=>box(g,.8,WH,.8,inkM,x,WH/2,y));
+  if(P.items)P.items(g);
+  return g};
+const desks=(g,x0,y0,nx,ny,dx,dy,skip)=>{for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=x0+i*dx,z=y0+j*dy;if(skip&&skip(x,z))continue;box(g,2.8,.75,1.3,M(0xdcd2c2),x,.4,z);box(g,.6,.9,.6,M(0x2b3a40),x,.45,z+1.1)}};
+const bed=(g,x,z,r=0)=>{const b=box(g,2,.55,2.2,M(0xffffff),x,.3,z);b.rotation.y=r;const h=box(g,2.2,1.1,.2,woodM,x+(r?1.1:0),.6,z+(r?0:-1.1));h.rotation.y=r};
+const sofa=(g,x,z,len,r=0,col=0x1fc7c1)=>{const s=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(len,.45,1),M(0xece3d2));b.position.y=.25;s.add(b);const k=new THREE.Mesh(new THREE.BoxGeometry(len,.6,.25),M(col));k.position.set(0,.7,-.38);s.add(k);s.position.set(x,0,z);s.rotation.y=r;g.add(s)};
+
+/* ---------- plan data (same dimensions as the 2D set) ---------- */
+const TX=8;
+const PLANS=[
+{id:'gf',no:'الدور الأرضي',lvl:'±0.00',fl:'الأرضي – 1',glass:{x:-28.8,y:-23,w:64,h:46},
+ rooms:[[27.2,-23,8,10,'مطعم ركني','fnb'],[27.2,13,8,10,'مطعم ركني','fnb'],[27.2,-13,8,8.5,'محل 1','retail'],[27.2,-4.5,8,8.5,'محل 2','retail'],[27.2,4,8,9,'محل 3','retail'],
+  [-20,-23,12,9,'محل 4','retail'],[-8,-23,10,9,'مقهى','fnb'],[2,-23,8,9,'محل 5','retail'],[-12,-13,38,30,'اللوبي','lobby'],[-28.8,-14,8,37,'خدمات وتحميل','service'],[-12,-7,8,6,'الاستقبال','service']],
+ core:[-5.5,9,9,8],
+ items:g=>{const cyl=new THREE.Mesh(new THREE.CylinderGeometry(5,5,6,40,1,true),glassM);cyl.position.set(TX,3,0);g.add(cyl);
+   [3.4,5.4].forEach((h,i)=>{const r=new THREE.Mesh(new THREE.TorusGeometry(7+i*1.4,.22,8,64),goldM);r.rotation.x=Math.PI/2;r.position.set(TX,h,0);g.add(r)});
+   [0,1,2,3].forEach(i=>{const a=i*Math.PI/2;box(g,1.8,2.6,1.8,M(0x1fc7c1,{metalness:.4}),TX+2.7*Math.cos(a),1.3,2.7*Math.sin(a))});
+   box(g,6,.9,.9,goldM,-8,.45,-2.2);label(g,'التروس والمصاعد البانورامية',TX,8,0,1.5,'#8a6420');
+   box(g,7,.1,5,M(0xc4e9ea),18,.06,-20.5,false);label(g,'مصعد السيارات',18,5,-20.5,1.4,'#0e8c88');
+   for(let z=-21;z<=21;z+=3.5){box(g,2.6,.1,3,M(0xe9dcc3),37.1,.06,z,false)}},
+ rows:[['مساحة البناء','3,000 م²'],['المساحة التأجيرية','≈ 2,400 م²'],['ارتفاع اللوبي','12 م'],['الوحدات','5 محلات + مقهى + مطعمان']],
+ txt:'لوبي بارتفاع مزدوج في قلب البرج، تحيط بمصاعده البانورامية حلقات تروس نحاسية. المحلات والمطاعم تفتح على شارع الأمير تركي.'},
+{id:'office',no:'دور المكاتب',lvl:'+12.0',fl:'2',glass:{x:-12,y:-20,w:40,h:40},fins:true,
+ rooms:[[-12,-20,20,20,'وحدة أ','office',true],[8,-20,20,20,'وحدة ب','office'],[-12,0,20,20,'وحدة ج','office'],[8,0,20,20,'وحدة د','office']],
+ core:[TX,0,14,14],
+ items:g=>{desks(g,-8,-16,4,4,4.2,3.2,(x,z)=>Math.abs(x-TX)<9&&Math.abs(z)<9);desks(g,13,-11,3,2,4.2,3.2,(x,z)=>Math.abs(x-TX)<9&&Math.abs(z)<9);desks(g,-8,5,4,4,4.2,3.2,(x,z)=>Math.abs(x-TX)<9&&Math.abs(z)<9);desks(g,13,5,3,4,4.2,3.2,(x,z)=>Math.abs(x-TX)<9&&Math.abs(z)<9)},
+ rows:[['مساحة البناء','1,600 م²'],['المساحة الصافية','1,312 م²'],['الوحدات','حتى 4 × ≈ 328 م²'],['ارتفاع الدور','4.0 م']],
+ txt:'دور المكاتب الوحيد فوق المحلات، بلا أعمدة داخلية ويُقسم حتى 4 وحدات، بمدخل ومصعد مستقلين عن السكان.'},
+{id:'apt',no:'الدور السكني النموذجي',lvl:'+17.0',fl:'3 – 26',glass:{x:-11,y:-19,w:38,h:38},fins:true,
+ rooms:[[-11,-19,19,10,'شقة 3 غرف','suite'],[8,-19,19,10,'شقة 3 غرف','suite'],[-11,9,19,10,'شقة 3 غرف','suite'],[8,9,19,10,'شقة 3 غرف','suite'],[-11,-9,8,18,'شقة غرفتين','suite'],[19,-9,8,18,'شقة غرفتين','suite'],[-3,-9,22,18,'','corridor']],
+ core:[TX,0,14,14],
+ items:g=>{[[-6,-16],[3,-16],[13,-16],[22,-16],[-6,16],[3,16],[13,16],[22,16],[-7,-5],[-7,5],[23,-5],[23,5]].forEach(([x,z],k)=>bed(g,x,z,k>=8?Math.PI/2:0));
+   [[-1,-12],[17,-12],[-1,12],[17,12]].forEach(([x,z])=>sofa(g,x,z,4,z>0?Math.PI:0,0xe9c79a))},
+ rows:[['مساحة البناء','1,450 م²'],['الشقق','6 للدور · 144 إجمالًا'],['المساحات','4 × ≈190 م² + 2 × ≈145 م²'],['ارتفاع الدور','3.6 م']],
+ txt:'ست شقق تمليك حول القلب: أربع شقق بثلاث غرف على الزوايا بإطلالتين، وشقتان بغرفتين على الواجهتين الجانبيتين.'},
+{id:'majlis',no:'مرافق السكان',lvl:'+103.4',fl:'27 – 28',glass:{x:-9.5,y:-17.5,w:35,h:35},extra:[{x:25.5,y:-9,w:22,h:18}],
+ rooms:[[-9.5,-17.5,14,13,'النادي الرياضي','amenity'],[-9.5,4.5,14,13,'لاونج السكان','amenity'],[11.5,-17.5,14,10,'غرف التبديل','service'],[11.5,7.5,14,10,'قاعة متعددة','amenity'],[-9.5,-4.5,6,9,'استقبال','service'],[31,-3,8,6,'أرضية زجاجية','glassfloor']],
+ core:[TX,0,12,12],
+ items:g=>{sofa(g,36.5,-7.6,18,0);sofa(g,36.5,7.6,18,Math.PI);sofa(g,45.6,0,12,-Math.PI/2,0xb8893f);
+   const rug=box(g,6,.04,10,M(0x8a2a2e),35,.1,0,false);label(g,'مجلس السكان',36.5,6,0,1.8,'#8a6420');
+   for(let i=0;i<4;i++){const l=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.9,6),M(0xe9c79a,{emissive:0xffb060,emissiveIntensity:.8}));l.position.set(29+i*5,3.2,0);g.add(l)}
+   const pool=box(g,20,.2,15,M(COL.pool,{emissive:0x0d6f78,emissiveIntensity:.25}),36.5,3.55,0,false);pool.material.transparent=true;pool.material.opacity=.55},
+ rows:[['مساحة البناء','2,400 م²'],['الكتلة المعلّقة','22 × 18 م'],['الأرضية الزجاجية','8 × 6 م'],['ارتفاع الدور','5.0 م']],
+ txt:'مرافق خاصة بأهل البرج فقط: نادٍ رياضي ولاونج وقاعة متعددة، ومجلس السكان في الكتلة المعلّقة فوق شارع الأمير تركي بأرضيتها الزجاجية، ومسبح إنفينيتي على سطحها.'},
+{id:'ph',no:'البنتهاوس',lvl:'+113.4',fl:'29 – 30',glass:{x:-8.5,y:-16.5,w:33,h:33},
+ rooms:(()=>{const r=[],x0=-8.5,y0=-16.5,h=16.5;[[-1,-1,'1'],[1,-1,'2'],[1,1,'3'],[-1,1,'4']].forEach(([sx,sy,n])=>{const ux=sx<0?x0:TX,uy=sy<0?y0:0;
+   const lx=sx<0?ux:ux+h-9.5,ly=sy<0?uy:uy+h-9.5;r.push([lx,ly,9.5,9.5,`صالة · بنتهاوس ${n}`,'unit']);r.push([sx<0?ux+9.5:ux,ly,7,9.5,'طعام','suite',false]);r.push([lx,sy<0?uy+9.5:uy,9.5,7,'مجلس','suite',false]);r.push([sx<0?ux+9.5:ux,sy<0?uy+9.5:uy,7,7,'','corridor'])});return r})(),
+ core:[TX,0,10,10],
+ items:g=>{[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>{const cx=TX+a*11.75,cz=b*11.75;sofa(g,cx-a*1.5,cz+b*1.5,4,b>0?Math.PI:0,0xe9c79a);
+   const ch=new THREE.Mesh(new THREE.SphereGeometry(.9,14,10),M(0xffffff,{emissive:0xffd9a0,emissiveIntensity:1.2}));ch.position.set(cx,5.2,cz);g.add(ch);
+   const p=new THREE.Mesh(new THREE.BoxGeometry(5,.2,2),M(0x8a6447));p.position.set(cx-a*.5,2.2,cz-b*4.6);g.add(p)})},
+ rows:[['الوحدات','4 دوبلكس'],['مساحة الوحدة','≈ 430 م² صافية'],['ارتفاع الصالة','9.0 م'],['لكل وحدة','مصعد خاص + مسبح على السطح']],
+ txt:'أربعة بنتهاوس في زوايا البرج بإطلالتين: صالة بارتفاع مزدوج على الزاوية، ومصعد خاص يفتح في ردهة الوحدة، وغرف النوم في الدور العلوي.'},
+{id:'roof',no:'السطح والتاج',lvl:'+122.4',fl:'السطح',glass:{x:-8.5,y:-16.5,w:33,h:33},
+ rooms:[[-8.5,-16.5,16.5,16.5,'','deck'],[8,-16.5,16.5,16.5,'','deck'],[-8.5,0,16.5,16.5,'','deck'],[8,0,16.5,16.5,'','deck']],
+ items:g=>{[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{const p=box(g,8,.25,8,M(COL.pool,{emissive:0x0d8f9a,emissiveIntensity:.35}),TX+a*11.5,.15,b*11.5,false);label(g,'مسبح خاص',TX+a*11.5,3,b*11.5,1.4,'#0e8c88')});
+   const cr=new THREE.Mesh(new THREE.CylinderGeometry(3,14,26,4,1),M(0xf3ead6,{emissive:0xe9c79a,emissiveIntensity:.25,metalness:.2,roughness:.4,transparent:true,opacity:.6}));cr.rotation.y=Math.PI/4;cr.position.set(TX,13,0);cr.castShadow=true;g.add(cr);
+   label(g,'التاج الضوئي',TX,29,0,2,'#8a6420');box(g,33,.1,.3,inkM,TX,.1,0,false);box(g,.3,.1,33,inkM,TX,.1,0,false)},
+ rows:[['المسابح الخاصة','4 × (8 × 8 م)'],['قاعدة التاج','28 × 28 م'],['ارتفاع التاج','26 م'],['قمة البرج','≈ +148']],
+ txt:'سطح مقسوم إلى أربعة أسطح خاصة، لكل بنتهاوس مسبحه حول قاعدة التاج المضلّع الذي يتلوّن مع الغروب.'},
+];
+/* podium-2 for the exploded tower only */
+const SHOW={id:'show',no:'المعارض',fl:'2 – 3',glass:{x:-26,y:-22,w:58,h:44},rooms:[[-26,-22,20,22,'معرض سيارات','retail'],[-6,-22,20,22,'معرض مجوهرات','retail'],[14,-22,18,22,'عيادات','retail'],[-26,0,20,22,'معرض أثاث','retail'],[-6,0,38,22,'عيادات ومكاتب خدمية','retail']],core:[TX,0,14,14]};
+const BASE={id:'base',no:'القبو',fl:'3 أدوار',glass:{x:-36,y:-26,w:72,h:52},rooms:[[-36,-26,72,52,'','park']],items:g=>{for(let i=0;i<12;i++)for(let j=0;j<6;j++)if(!(i>4&&i<8&&j>1&&j<4))box(g,2.4,.06,5,M(0xffffff),-33+i*5.8,.08,-21+j*8.6,false)},core:[TX,0,14,14]};
+
+/* ---------- renderers ---------- */
+const mk=(el,ortho)=>{const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.85;el.prepend(r.domElement);
+  const s=new THREE.Scene();s.add(new THREE.HemisphereLight(0xffffff,0x8a969a,.5));const d=new THREE.DirectionalLight(0xfff3e0,.65);d.position.set(60,120,80);d.castShadow=true;d.shadow.mapSize.set(2048,2048);const c=d.shadow.camera;c.left=-80;c.right=80;c.top=80;c.bottom=-80;c.far=500;s.add(d);
+  const cam=new THREE.OrthographicCamera(-1,1,1,-1,-1000,1000);const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minZoom=.5;ctl.maxZoom=4;ctl.maxPolarAngle=Math.PI*.47;
+  const fit=view=>{const w=el.clientWidth,h=el.clientHeight;r.setSize(w,h);const a=w/h;cam.left=-view*a;cam.right=view*a;cam.top=view;cam.bottom=-view;cam.updateProjectionMatrix()};
+  return{r,s,cam,ctl,fit,el,d}};
+
+/* exploded tower on the cover */
+const T=mk(document.getElementById('towerStage'));
+const stack=[[BASE,-10.5],[PLANS[0],0],[PLANS[1],12],[Object.assign({},PLANS[2],{fl:'3 – 14'}),17],[Object.assign({},PLANS[2],{fl:'15 – 26'}),60],[PLANS[3],103.4],[PLANS[4],113.4],[PLANS[5],122.4]];
+const groups=stack.map(([p,lv],i)=>{const g=build(p,{labels:false});g.userData={lv,i,p};T.s.add(g);
+  const lb=label(T.s,`${p.no} · ${p.fl}`,0,0,0,5.5,'#0b2a33');lb.material.depthTest=false;g.userData.lb=lb;return g});
+const ghost=M(0xffffff,{transparent:true,opacity:.06,depthWrite:false});
+T.cam.position.set(-160,130,190);T.cam.lookAt(0,60,0);T.ctl.target.set(4,60,0);T.ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;T.ctl.autoRotateSpeed=.6;
+const ex=document.getElementById('ex');
+const layout=()=>{const e=+ex.value;groups.forEach(g=>{const {lv,i}=g.userData;const y=lv*(1-e)*.55+i*22*e;g.position.y=y;g.userData.lb.position.set(-48,y+4,26)})};
+ex.addEventListener('input',layout);layout();
+T.fit(95);T.ctl.addEventListener('start',()=>T.ctl.autoRotate=false);
+
+/* plan viewer */
+const V=mk(document.getElementById('planStage'));let cur=null;
+const chips=document.getElementById('chips'),info=document.getElementById('info');
+chips.innerHTML=PLANS.map(p=>`<button class="chip" id="chip-${p.id}" data-id="${p.id}" aria-pressed="false">${p.no}</button>`).join('');
+const show=id=>{const p=PLANS.find(q=>q.id===id);if(cur)V.s.remove(cur);cur=build(p,{ls:2.6});V.s.add(cur);
+  const bb=new THREE.Box3().setFromObject(cur),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());
+  V.ctl.target.copy(c);V.cam.position.set(c.x-90,c.y+95,c.z+110);V.cam.zoom=1;V.fit(Math.max(sz.x,sz.z)*.48+4);
+  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  info.innerHTML=`<div class="no">الأدوار ${p.fl} · منسوب ${p.lvl}</div><h3>${p.no}</h3><p>${p.txt}</p><table>${p.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+   <div class="legend">${LEG.map(([k,n])=>`<span><i style="background:#${COL[k].toString(16).padStart(6,'0')}"></i>${n}</span>`).join('')}</div>`};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.id)});
+show('gf');
+
+const ro=new ResizeObserver(()=>{T.fit(innerWidth<820?110:95);const p=cur&&new THREE.Box3().setFromObject(cur).getSize(new THREE.Vector3());V.fit(p?Math.max(p.x,p.z)*.48+4:40)});
+ro.observe(T.el);ro.observe(V.el);
+const loop=()=>{T.ctl.update();V.ctl.update();T.r.render(T.s,T.cam);V.r.render(V.s,V.cam);requestAnimationFrame(loop)};loop();
+}
+</script>
+</body>
+</html>
