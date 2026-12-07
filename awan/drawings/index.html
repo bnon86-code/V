@@ -105,7 +105,7 @@ rib.innerHTML=Array.from({length:14},(_,i)=>{const y=120+i*52,a=rnd()*160,b=rnd(
   return `<path d="M-40 ${y} C 360 ${y-120+a} 760 ${y+140-b} 1480 ${y-60+a/2}" stroke="url(#${i%3?'rg1':'rg2'})" stroke-width="${i%4?1.2:2.4}" opacity="${.35+rnd()*.5}"/>`}).join('');
 
 const COL={retail:0xe6dccb,fnb:0xe0b170,lobby:0xeee7dc,office:0xc9d5da,suite:0xe6d8c2,corridor:0x8fd6d9,service:0xb9c2c7,park:0xcfd5d8,amenity:0xe3c693,unit:0xd8b680,glassfloor:0x9fe0e8,pool:0x5fd3df,deck:0xe3d3b8};
-const LEG=[['retail','تجاري'],['fnb','مطاعم وضيافة'],['office','مكاتب'],['suite','شقق'],['amenity','مرافق السكان'],['corridor','حركة'],['service','خدمات'],['unit','بنتهاوس']];
+const LEG=[['retail','تجاري'],['office','مكاتب'],['suite','شقق'],['amenity','مرافق السكان'],['corridor','حركة'],['service','خدمات'],['unit','بنتهاوس']];
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
 const glassM=new THREE.MeshStandardMaterial({color:0x9fd8e2,transparent:true,opacity:.28,roughness:.05,metalness:.1,depthWrite:false});
 const wallM=M(0xf1ede4),coreM=M(0x8f9ba1),inkM=M(0x2b3a40),goldM=M(0xb8893f,{metalness:.7,roughness:.3}),woodM=M(0x8a6447);
@@ -138,8 +138,8 @@ const sofa=(g,x,z,len,r=0,col=0x1fc7c1)=>{const s=new THREE.Group();const b=new 
 const TX=8;
 const PLANS=[
 {id:'gf',no:'الدور الأرضي',lvl:'±0.00',fl:'الأرضي – 1',glass:{x:-28.8,y:-23,w:64,h:46},
- rooms:[[27.2,-23,8,10,'مطعم ركني','fnb'],[27.2,13,8,10,'مطعم ركني','fnb'],[27.2,-13,8,8.5,'محل 1','retail'],[27.2,-4.5,8,8.5,'محل 2','retail'],[27.2,4,8,9,'محل 3','retail'],
-  [-20,-23,12,9,'محل 4','retail'],[-8,-23,10,9,'مقهى','fnb'],[2,-23,8,9,'محل 5','retail'],[-12,-13,38,30,'اللوبي','lobby'],[-28.8,-14,8,37,'خدمات وتحميل','service'],[-12,-7,8,6,'الاستقبال','service']],
+ rooms:[[27.2,-23,8,10,'محل 1','retail'],[27.2,-13,8,8.5,'محل 2','retail'],[27.2,-4.5,8,8.5,'محل 3','retail'],[27.2,4,8,9,'محل 4','retail'],[27.2,13,8,10,'محل 5','retail'],
+  [-20,-23,12,9,'محل 6','retail'],[-8,-23,10,9,'محل 7','retail'],[2,-23,8,9,'محل 8','retail'],[-12,-13,38,30,'اللوبي','lobby'],[-28.8,-14,8,37,'خدمات وتحميل','service'],[-12,-7,8,6,'الاستقبال','service']],
  core:[-5.5,9,9,8],
  items:g=>{const cyl=new THREE.Mesh(new THREE.CylinderGeometry(5,5,6,40,1,true),glassM);cyl.position.set(TX,3,0);g.add(cyl);
    [3.4,5.4].forEach((h,i)=>{const r=new THREE.Mesh(new THREE.TorusGeometry(7+i*1.4,.22,8,64),goldM);r.rotation.x=Math.PI/2;r.position.set(TX,h,0);g.add(r)});
@@ -147,8 +147,8 @@ const PLANS=[
    box(g,6,.9,.9,goldM,-8,.45,-2.2);label(g,'التروس والمصاعد البانورامية',TX,8,0,1.5,'#8a6420');
    box(g,7,.1,5,M(0xc4e9ea),18,.06,-20.5,false);label(g,'مصعد السيارات',18,5,-20.5,1.4,'#0e8c88');
    for(let z=-21;z<=21;z+=3.5){box(g,2.6,.1,3,M(0xe9dcc3),37.1,.06,z,false)}},
- rows:[['مساحة البناء','3,000 م²'],['المساحة التأجيرية','≈ 2,400 م²'],['ارتفاع اللوبي','12 م'],['الوحدات','5 محلات + مقهى + مطعمان']],
- txt:'لوبي بارتفاع مزدوج في قلب البرج، تحيط بمصاعده البانورامية حلقات تروس نحاسية. المحلات والمطاعم تفتح على شارع الأمير تركي.'},
+ rows:[['مساحة البناء','3,000 م²'],['المساحة التأجيرية','≈ 2,400 م²'],['ارتفاع اللوبي','12 م'],['المحلات','8 محلات تجارية']],
+ txt:'لوبي بارتفاع مزدوج في قلب البرج، تحيط بمصاعده البانورامية حلقات تروس نحاسية. المحلات التجارية تفتح على شارع الأمير تركي.'},
 {id:'office',no:'دور المكاتب',lvl:'+12.0',fl:'2',glass:{x:-12,y:-20,w:40,h:40},fins:true,
  rooms:[[-12,-20,20,20,'وحدة أ','office',true],[8,-20,20,20,'وحدة ب','office'],[-12,0,20,20,'وحدة ج','office'],[8,0,20,20,'وحدة د','office']],
  core:[TX,0,14,14],
