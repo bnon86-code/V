@@ -45,7 +45,7 @@
 <div id="labels"></div>
 <div class="top">
   <div class="brand"><h1>رُطَب · RUTAB DISTRICT</h1><p>مجمع سكني تجاري فاخر · طريق الملك سعود · المبرز، الأحساء</p></div>
-  <div class="by">التسويق الحصري: أصالة · مواقع العقارية</div>
+  <div class="by">المطور: مواقع العقارية</div>
 </div>
 <div class="bar">
   <button id="bTour" class="on">جولة سينمائية</button>
@@ -169,9 +169,9 @@
   const buildings = [];
   function building(px, py, num, phase) {
     const g = new THREE.Group();
-    const [cx, cz] = P(px + 13.5, py + 18.5);
+    const [cx, cz] = P(px + 1.75 + 13.5, py + 1.5 + 16.5);
     g.position.set(cx, 0, cz);
-    const bw = 21, bd = 29;
+    const bw = 27, bd = 33;
     const gm = num % 2 ? mat.glass : mat.glassB;
     // podium / lobby
     box(bw + 1, 1.0, bd + 1, mat.stoneDark, 0, 0.5, 0, g);
@@ -187,13 +187,13 @@
     }
     const H = 1 + FLOORS * FLOOR;
     // full-height stone fins
-    for (let i = 0; i <= 6; i++) {
-      const x = -bw / 2 + i * (bw / 6);
+    for (let i = 0; i <= 8; i++) {
+      const x = -bw / 2 + i * (bw / 8);
       box(0.55, H - 1, 0.9, mat.stone, x, (H + 1) / 2, bd / 2 + 0.2, g);
       box(0.55, H - 1, 0.9, mat.stone, x, (H + 1) / 2, -bd / 2 - 0.2, g);
     }
-    for (let i = 0; i <= 8; i++) {
-      const z = -bd / 2 + i * (bd / 8);
+    for (let i = 0; i <= 10; i++) {
+      const z = -bd / 2 + i * (bd / 10);
       box(0.9, H - 1, 0.55, mat.stone, bw / 2 + 0.2, (H + 1) / 2, z, g);
       box(0.9, H - 1, 0.55, mat.stone, -bw / 2 - 0.2, (H + 1) / 2, z, g);
     }
@@ -203,27 +203,25 @@
     for (let i = 0; i < 9; i++) box(0.25, 0.35, 12, mat.gold, -6 + i * 1.5, H + 3.4, -4, g);
     for (const sx of [-6.5, 6.5]) for (const sz of [-9.5, 1.5]) box(0.35, 3.0, 0.35, mat.gold, sx, H + 1.9, sz, g);
     // entrance canopy
-    const ez = (py > 50 ? -1 : 1) * (bd / 2 + 2.2);
+    const ez = (py > 40 ? -1 : 1) * (bd / 2 + 2.2);
     box(8, 0.35, 3.5, mat.gold, 0, 4.2, ez, g);
     scene.add(g);
     g.userData = { phase, num };
     buildings.push(g);
     return g;
   }
-  const xs = [6, 33, 60, 87, 114];
-  xs.forEach((x, i) => building(x, 55, i + 1, 1));
-  xs.forEach((x, i) => building(x, 4, i + 6, 2));
+  const xs = [0, 30.5, 61, 91.5, 122];
+  xs.forEach((x, i) => building(x, 46, i + 1, 1));
+  xs.forEach((x, i) => building(x, 0, i + 6, 2));
+  // plot lines (1,500 m² lots incl. share of club & walk)
+  xs.forEach(x => { rect(x, 0, x + 0.15, 36, mat.line, 0.07); rect(x, 46, x + 0.15, 82, mat.line, 0.07); });
 
-  // ---------- boulevard, plaza, lane ----------
-  rect(6, 41, 141, 55, mat.grass, 0.06);
-  rect(6, 46.5, 141, 49.5, mat.walk, 0.08);
-  for (let x = 10; x <= 137; x += 9) { palm(x, 43.5, 8 + (x % 3)); palm(x + 4.5, 52.5, 8.5 + (x % 2)); }
-  rect(141.5, 4, 147.5, 92, mat.asphalt, 0.06);
-  rect(6, 92, 177, 102, mat.walk, 0.06);
-  rect(62, 92, 108, 102, mat.pave, 0.08);
-  { const [a, b] = P(85, 97); const f = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, 0.8, 32), mat.stone); f.position.set(a, 0.4, b); f.receiveShadow = true; scene.add(f);
-    const w = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.8, 0.2, 32), mat.water); w.position.set(a, 0.82, b); scene.add(w); }
-  [64, 70, 100, 106].forEach(x => palm(x, 96, 7.5));
+  // ---------- palm walk (10 m) ----------
+  rect(0, 36, 152.5, 46, mat.grass, 0.06);
+  rect(0, 39.5, 152.5, 42.5, mat.walk, 0.08);
+  for (let x = 4; x <= 150; x += 8) { palm(x, 37.6, 8 + (x % 3)); palm(x + 4, 44.4, 8.5 + (x % 2)); }
+  // service lane between residential zone and commercial plot
+  rect(0, 82, W, 85.5, mat.asphalt, 0.06);
 
   // compound wall around the residential zone
   const wallH = 2.4;
@@ -233,41 +231,42 @@
     const m = box(x0 === x1 ? 0.4 : len, wallH, x0 === x1 ? len : 0.4, mat.wall, a, wallH / 2, b);
     return m;
   }
-  wallSeg(0, 0, W, 0); wallSeg(0, 0, 0, 102); wallSeg(W, 16, W, 102); wallSeg(0, 102, 60, 102); wallSeg(110, 102, W, 102);
+  wallSeg(0, 0, W, 0); wallSeg(0, 0, 0, 37); wallSeg(0, 45, 0, 82); wallSeg(W, 0, W, 37); wallSeg(W, 45, W, 82); wallSeg(0, 82, W, 82);
 
   // residents' gate on the east street
-  const [gx, gz] = P(W, 8);
+  const [gx, gz] = P(W, 35);
   box(4, 3.6, 5, mat.stone, gx - 3, 1.8, gz + 6, null);
   box(6, 0.4, 7, mat.gold, gx - 3, 3.8, gz + 6, null);
   const arm = new THREE.Group(); arm.position.set(gx + 1, 1.1, gz + 3); scene.add(arm);
   const armBar = box(7.5, 0.18, 0.18, mat.yellow, 3.75, 0, 0, arm);
   arm.rotation.y = Math.PI / 2;
 
-  // ---------- clubhouse ----------
+  // ---------- residents' club strip (x 152.8–182.8) ----------
   {
-    const [a, b] = P(163, 36);
-    box(28, 4.4, 28, mat.glassShop, a, 2.2, b);
-    box(28.8, 0.5, 28.8, mat.stone, a, 4.6, b);
-    box(24, 4.0, 24, mat.glass, a, 6.9, b);
-    box(26, 0.6, 26, mat.stone, a, 9.2, b);
-    for (let i = 0; i < 8; i++) { box(0.4, 9, 0.6, mat.gold, a - 13 + i * 3.7, 4.5, b + 14.3); }
-    rect(149, 50, 177, 84, mat.pave, 0.07);
-    const [pa, pb] = P(163, 61);
-    box(19.5, 0.6, 10.5, mat.stone, pa, 0.3, pb);
-    const pool = plane(18, 9, mat.water, pa, 0.65, pb); pool.userData.pool = true;
-    for (let i = 0; i < 4; i++) { const [ua, ub] = P(152 + i * 6.5, 70); box(1.8, 0.4, 0.8, mat.stone, ua, 0.4, ub); }
-    const [na, nb] = P(163, 78.5);
-    box(20, 3.6, 9, mat.stone, na, 1.8, nb);
-    box(21, 0.4, 10, mat.gold, na, 3.8, nb);
-    [151, 175].forEach(x => palm(x, 56, 8)); [151, 175].forEach(x => palm(x, 68, 8.5));
+    rect(152.8, 0, W, 82, mat.pave, 0.07);
+    const [a, b] = P(167.8, 16);
+    box(24, 4.4, 22, mat.glassShop, a, 2.2, b);
+    box(24.8, 0.5, 22.8, mat.stone, a, 4.6, b);
+    box(20, 4.0, 18, mat.glass, a, 6.9, b);
+    box(22, 0.6, 20, mat.stone, a, 9.2, b);
+    for (let i = 0; i < 7; i++) box(0.4, 9, 0.6, mat.gold, a - 11 + i * 3.6, 4.5, b + 11.3);
+    const [pa, pb] = P(167.8, 37.5);
+    box(22.5, 0.6, 12.5, mat.stone, pa, 0.3, pb);
+    const pool = plane(21, 11, mat.water, pa, 0.65, pb); pool.userData.pool = true;
+    const [qa, qb] = P(167.8, 53);
+    plane(20, 10, M(0x2f7f84), qa, 0.09, qb); box(20, 3, 0.1, mat.dark, qa, 1.5, qb - 5, null, false); box(20, 3, 0.1, mat.dark, qa, 1.5, qb + 5, null, false);
+    const [ka, kb] = P(167.8, 70);
+    plane(21, 16, M(0xd9a86c), ka, 0.09, kb);
+    [155, 180].forEach(x => { palm(x, 30, 8); palm(x, 46, 8.5); });
   }
 
   // ---------- strip mall: Rutab Boulevard ----------
   const mall = new THREE.Group(); scene.add(mall);
   {
-    const [a, b] = P(91, 112.5);
-    const L = 170, dep = 19;
+    const [a, b] = P(91, 96);
+    const L = 170, dep = 20;
     box(L, 5.6, dep, mat.glassShop, a, 2.8, b, mall);
+    // 20 showrooms ~8.5 m each, ground + first
     box(L + 1, 0.6, dep + 1, mat.stone, a, 5.9, b, mall);
     box(L, 4.6, dep - 1, mat.stoneDark, a, 8.5, b - 0.5, mall);
     box(L + 1.2, 1.6, dep + 1.2, mat.stone, a, 11.6, b, mall);
@@ -293,7 +292,9 @@
     mall.userData.signMat = signMat;
   }
   // parking stalls + lamp posts + roadside palms
-  for (let x = 8; x < 176; x += 2.7) rect(x, 124, x + 0.12, 129, mat.line, 0.06);
+  for (let x = 8; x < 176; x += 2.6) { rect(x, 110, x + 0.12, 115.5, mat.line, 0.06); rect(x, 123, x + 0.12, 128.5, mat.line, 0.06); }
+  // entry / exit on King Saud Rd + security booth
+  { const [ea, eb] = P(16, 136); box(6, 0.15, 3, mat.yellow, ea, 0.1, eb, null, false); const [xa, xb] = P(166, 136); box(6, 0.15, 3, mat.yellow, xa, 0.1, xb, null, false); const [sa, sb] = P(91, 133); box(10, 3, 4, mat.stone, sa, 1.5, sb); box(11, 0.4, 5, mat.gold, sa, 3.2, sb); }
   const lamps = [];
   for (let x = 4; x <= 178; x += 16) {
     const [a, b] = P(x, D + 2);
@@ -311,7 +312,7 @@
   }
   for (let i = 0; i < 26; i++) {
     if (i % 3 === 1) continue;
-    const c = car(carCols[i % carCols.length]); const [a, b] = P(9.3 + i * 5.4, 126.5); c.position.set(a, 0, b); c.rotation.y = Math.PI / 2;
+    const c = car(carCols[i % carCols.length]); const [a, b] = P(9.3 + i * 5.4, i % 2 ? 112.7 : 125.7); c.position.set(a, 0, b); c.rotation.y = Math.PI / 2;
   }
   // moving cars on King Saud Rd
   const traffic = [];
@@ -355,14 +356,14 @@
     const el = document.createElement('div'); el.className = 'lbl ' + (cls || ''); el.textContent = text;
     labelsEl.appendChild(el); labels.push({ el, v: new THREE.Vector3(a, h, b) });
   }
-  label('رُطَب بوليفارد — الممر التجاري', 91, 112, 16, 'big');
-  label('نادي السكان · مسبح · حضانة', 163, 50, 13);
-  label('ممشى النخيل المركزي', 73, 48, 12);
-  label('ساحة البوابة', 85, 97, 6);
-  label('بوابة السكان + حراسة', W + 2, 8, 7);
+  label('المجمع التجاري · 20 معرضاً', 91, 96, 15, 'big');
+  label('نادي السكان', 167.8, 16, 12);
+  label('المسبح', 167.8, 37.5, 3);
+  label('بادل', 167.8, 53, 4);
+  label('ممشى النخيل 10 م', 76, 41, 11);
+  label('بوابة السكان', W + 2, 41, 6); label('بوابة السكان', -2, 41, 6);
   label('طريق الملك سعود 30 م', 40, D + 19, 2, 'road');
-  label('المرحلة 1', 73, 73, 27, 'ph1');
-  label('المرحلة 2', 73, 22, 27, 'ph2');
+  for (let i = 0; i < 5; i++) { label('عمارة ' + (i + 1), [0,30.5,61,91.5,122][i] + 15.25, 64, 25); label('عمارة ' + (i + 6), [0,30.5,61,91.5,122][i] + 15.25, 18, 25); }
 
   // ---------- camera: tour + free orbit ----------
   const target = new THREE.Vector3(0, 8, 0);
