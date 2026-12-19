@@ -177,10 +177,22 @@
     box(bw + 1, 1.0, bd + 1, mat.stoneDark, 0, 0.5, 0, g);
     for (let f = 0; f < FLOORS; f++) {
       const y0 = 1 + f * FLOOR;
+      if (f === 0) {
+        // ground floor: open covered parking + glazed services (nursery / shared majlis) — no apartments
+        box(bw - 2.4, FLOOR - 0.45, bd - 2.4, mat.dark, 0, y0 + (FLOOR - 0.45) / 2, 0, g);
+        for (let i = 0; i <= 4; i++) for (let j = 0; j <= 5; j++)
+          box(0.7, FLOOR - 0.45, 0.7, mat.stone, -bw / 2 + 0.6 + i * ((bw - 1.2) / 4), y0 + (FLOOR - 0.45) / 2, -bd / 2 + 0.6 + j * ((bd - 1.2) / 5), g);
+        const sx = (num % 2 ? 1 : -1) * (bw / 2 - 4.5);
+        box(9, FLOOR - 0.45, bd - 0.6, mat.glassShop, sx, y0 + (FLOOR - 0.45) / 2, 0, g);
+        const cols = [0xf4f4f2, 0x2b2f33, 0x9aa3a8, 0x6d1f24];
+        for (let c = 0; c < 6; c++) { const cm = M(cols[c % 4]); box(2.0, 1.4, 4.4, cm, -sx * 0.55 + (c % 3 - 1) * 2.8, y0 + 0.7, (c < 3 ? -1 : 1) * (bd / 2 - 3.6), g); }
+        box(bw + 0.9, 0.45, bd + 0.9, mat.stone, 0, y0 + FLOOR - 0.22, 0, g);
+        continue;
+      }
       box(bw, FLOOR - 0.45, bd, gm, 0, y0 + (FLOOR - 0.45) / 2, 0, g);
       box(bw + 0.9, 0.45, bd + 0.9, mat.stone, 0, y0 + FLOOR - 0.22, 0, g);
       // balconies on the long faces facing the boulevard (alternate floors offset)
-      for (let k = -1; k <= 1; k += 2) {
+      for (let k = -1; k <= 1 && f > 0; k += 2) {
         const bal = box(6.5, 0.3, 1.8, mat.stone, (f % 2 ? -5 : 5), y0 + 0.15, k * (bd / 2 + 0.9), g);
         box(6.5, 1.0, 0.08, mat.gold, (f % 2 ? -5 : 5), y0 + 0.65, k * (bd / 2 + 1.75), g, false);
       }
@@ -189,13 +201,13 @@
     // full-height stone fins
     for (let i = 0; i <= 8; i++) {
       const x = -bw / 2 + i * (bw / 8);
-      box(0.55, H - 1, 0.9, mat.stone, x, (H + 1) / 2, bd / 2 + 0.2, g);
-      box(0.55, H - 1, 0.9, mat.stone, x, (H + 1) / 2, -bd / 2 - 0.2, g);
+      box(0.55, H - 1 - FLOOR, 0.9, mat.stone, x, (H + 1 + FLOOR) / 2, bd / 2 + 0.2, g);
+      box(0.55, H - 1 - FLOOR, 0.9, mat.stone, x, (H + 1 + FLOOR) / 2, -bd / 2 - 0.2, g);
     }
     for (let i = 0; i <= 10; i++) {
       const z = -bd / 2 + i * (bd / 10);
-      box(0.9, H - 1, 0.55, mat.stone, bw / 2 + 0.2, (H + 1) / 2, z, g);
-      box(0.9, H - 1, 0.55, mat.stone, -bw / 2 - 0.2, (H + 1) / 2, z, g);
+      box(0.9, H - 1 - FLOOR, 0.55, mat.stone, bw / 2 + 0.2, (H + 1 + FLOOR) / 2, z, g);
+      box(0.9, H - 1 - FLOOR, 0.55, mat.stone, -bw / 2 - 0.2, (H + 1 + FLOOR) / 2, z, g);
     }
     // roof: parapet, garden, gold pergola crown
     box(bw + 1.2, 1.1, bd + 1.2, mat.stone, 0, H + 0.55, 0, g);
